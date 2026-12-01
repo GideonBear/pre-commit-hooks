@@ -137,7 +137,7 @@ repos:
           - ghtoken==0.1.2
           - termcolor==3.3.0
           - more-itertools==11.2.1
-          - packaging==26.3
+          - packaging==26.4
 
   - repo: https://github.com/tox-dev/pyproject-fmt
     rev: v2.31.3
