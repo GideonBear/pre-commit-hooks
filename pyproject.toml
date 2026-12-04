@@ -4,7 +4,7 @@ requires = [ "uv-build>=0.13,<0.14" ]
 
 [project]
 name = "pre-commit-hooks"
-version = "3.0.0"
+version = "3.0.1"
 description = "Miscellaneous pre-commit hooks"
 readme = "README.md"
 license = "GPL-3.0-only"
