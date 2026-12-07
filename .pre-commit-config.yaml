@@ -132,12 +132,12 @@ repos:
         pass_filenames: false # Check all files to be thorough
         args: [.] # Removes default `--ignore-missing-imports`
         additional_dependencies:
-          - types-requests
-          - ruamel-yaml==0.19.1
           - ghtoken==0.1.2
-          - termcolor==3.4.0
           - more-itertools==11.2.1
           - packaging==26.4
+          - requests==2.34.2
+          - ruamel-yaml==0.19.1
+          - termcolor==3.4.0
 
   - repo: https://github.com/tox-dev/pyproject-fmt
     rev: v2.31.4
