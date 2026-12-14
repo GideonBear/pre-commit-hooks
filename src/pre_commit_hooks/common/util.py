@@ -13,7 +13,7 @@ def remove_ws_splitted_part(orig_line: str, s: str) -> str:
                 "a space before or after the result. Are you "
                 "using tabs or other whitespace?"
             )
-            raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+            raise Exception(msg)  # ruff:ignore[raise-exception-or-base-exception]
     return orig_line.replace(to_replace, "")
 
 
