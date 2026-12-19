@@ -229,7 +229,7 @@ class DebianRelease(OsRelease):
     def get_version(self, depname: str, *, logger: Logger) -> str | None:
         if not is_connected():
             msg = "This function is only supposed to be called in connected contexts"
-            raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+            raise Exception(msg)  # ruff:ignore[raise-exception-or-base-exception]
 
         url = f"https://packages.debian.org/{self.codename}/{depname}"
         text = request(url, json=False)
@@ -353,7 +353,7 @@ class AlpineRelease(OsRelease):
     def get_version(self, depname: str, *, logger: Logger) -> str | None:
         if not is_connected():
             msg = "This function is only supposed to be called in connected contexts"
-            raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+            raise Exception(msg)  # ruff:ignore[raise-exception-or-base-exception]
 
         url = f"https://pkgs.alpinelinux.org/package/{self.version_with_v()}/main/x86_64/{depname}"
         text = request(url, json=False)
@@ -568,7 +568,7 @@ class Processor(LineProcessor):
                             return line_replace(
                                 orig_line, arg, replacement, logger=logger
                             )
-                        else:  # If it isn't the only thing on this line  # ruff:ignore[superfluous-else-return]
+                        else:  # If it isn't the only thing on this line  # ruff:ignore[unnecessary-else-after-return]
                             # Remove it from the line, keeping the rest intact
                             orig_line = remove_ws_splitted_part(orig_line, arg)
                             indent = " " * self.indent * 2

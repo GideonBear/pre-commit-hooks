@@ -49,7 +49,7 @@ repos:
         exclude: ^tests/(add_mock|base).py$|^tests/[a-z-]*/.*.py$
 
   - repo: https://github.com/GideonBear/pre-commit-hooks
-    rev: v3.0.0
+    rev: v3.0.1
     hooks:
       # General
       - id: gha-pin
@@ -113,7 +113,7 @@ repos:
   # Python
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.7
     hooks:
       - id: ruff-check
         args: [--fix]
@@ -132,15 +132,15 @@ repos:
         pass_filenames: false # Check all files to be thorough
         args: [.] # Removes default `--ignore-missing-imports`
         additional_dependencies:
-          - types-requests
-          - ruamel-yaml==0.19.1
           - ghtoken==0.1.2
-          - termcolor==3.4.0
           - more-itertools==11.2.1
           - packaging==26.4
+          - requests==2.34.2
+          - ruamel-yaml==0.19.1
+          - termcolor==3.4.0
 
   - repo: https://github.com/tox-dev/pyproject-fmt
-    rev: v2.31.3
+    rev: v2.31.4
     hooks:
       - id: pyproject-fmt
         exclude: ^tests/
@@ -152,7 +152,7 @@ repos:
         args: [src]
 
   - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.13.10
+    rev: 0.13.15
     hooks:
       - id: uv-lock
 
