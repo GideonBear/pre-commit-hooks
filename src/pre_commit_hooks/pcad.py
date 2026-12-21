@@ -59,10 +59,10 @@ class Processor(FileProcessor):
         for requirement in requirements:
             if requirement.url:
                 msg = "Requirement urls not supported"
-                raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+                raise Exception(msg)  # ruff:ignore[raise-exception-or-base-exception]
             if requirement.marker:
                 msg = "Requirement markers not supported"
-                raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+                raise Exception(msg)  # ruff:ignore[raise-exception-or-base-exception]
 
         if (
             "dependency-groups" in pyproject_data
@@ -96,7 +96,7 @@ class Processor(FileProcessor):
 
         return f"{pak}=={lockfile_version}"
 
-    def process_file_path_internal(self, file: Path, *, logger: Logger) -> None:  # ruff:ignore[unused-method-argument]
+    def process_file_path_internal(self, file: Path, *, logger: Logger) -> None:  # ruff:ignore[unused-method-parameter]
         with file.open("rb") as f:
             data = yaml.load(f)
 
