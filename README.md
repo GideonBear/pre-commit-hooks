@@ -18,7 +18,8 @@ Add the following to your `.pre-commit-config.yaml`:
 
 This project currently supports Python 3.12 and up. This requirement may be increased with a major version bump.
 The Python version shipped with the latest stable Debian and latest LTS Ubuntu releases
-(currently 3.12 and 3.13 respectively) will always be supported.
+(currently 3.13 and 3.14 respectively), and the default Python version used in pre-commit.ci
+(currently 3.14), will always be supported.
 
 # Hooks
 
