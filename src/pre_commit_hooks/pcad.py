@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from packaging.requirements import Requirement
 
+from pre_commit_hooks.common.pyproject import get_requirements
 from pre_commit_hooks.processors import FileProcessor
 from pre_commit_hooks.yaml import yaml
 
@@ -55,14 +56,7 @@ class Processor(FileProcessor):
         with args.pyproject.open("rb") as f:
             pyproject_data = tomllib.load(f)
 
-        requirements = list(map(Requirement, pyproject_data["project"]["dependencies"]))
-        for requirement in requirements:
-            if requirement.url:
-                msg = "Requirement urls not supported"
-                raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
-            if requirement.marker:
-                msg = "Requirement markers not supported"
-                raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+        requirements = list(get_requirements(pyproject_data))
 
         if (
             "dependency-groups" in pyproject_data

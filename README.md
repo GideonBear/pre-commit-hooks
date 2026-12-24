@@ -85,6 +85,11 @@ Formats function declarations accordingly, and fixes whitespace.
 
 Fails if you don't have `set -euo pipefail` at the top of your shell script.
 
+## `typecheck-group`
+
+Maintains a typechecking dependency group
+TODO
+
 ## `pre-commit-additional-dependencies`
 
 Syncs packages in `pyproject.toml` to `mypy`'s `additional_dependencies` in `.pre-commit-config.yaml`, using the version

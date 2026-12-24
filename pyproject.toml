@@ -32,6 +32,7 @@ dependencies = [
     "requests>=2.32.5",
     "ruamel-yaml>=0.18.16",
     "termcolor>=3.3",
+    "tomlkit>=0.14.0",
 ]
 urls.bugs = "https://github.com/GideonBear/pre-commit-hooks/issues"
 urls.homepage = "https://github.com/GideonBear/pre-commit-hooks"
@@ -45,6 +46,7 @@ scripts.pre-commit-config-fmt = "pre_commit_hooks.pccf:main"
 scripts.pre-commit-config-sections = "pre_commit_hooks.sections:main"
 scripts.set-euo-pipefail = "pre_commit_hooks.set_euo_pipefail:main"
 scripts.shfuncdecfmt = "pre_commit_hooks.shfuncdecfmt:main"
+scripts.typecheck-group = "pre_commit_hooks.typecheck_group:main"
 
 [dependency-groups]
 dev = [
