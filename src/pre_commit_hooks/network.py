@@ -22,7 +22,7 @@ def is_connected() -> bool:
         s = socket.create_connection((host, 80), 2)
         s.close()
         return True  # ruff:ignore[try-consider-else]
-    except Exception as err:  # ruff:ignore[blind-except]
+    except Exception as err:  # ruff:ignore[catch-exception-or-base-exception]
         print(
             colored("Warning", "yellow") + f": no network connection detected "
             f"(error: {err}), running without autofixes. "
