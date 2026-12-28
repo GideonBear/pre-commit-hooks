@@ -8,7 +8,7 @@ Add the following to your `.pre-commit-config.yaml`:
 
 ```yaml
 - repo: https://github.com/GideonBear/pre-commit-hooks
-  rev: v5.0.1
+  rev: v5.1.0
   hooks:
     - id: ...  # pick hooks from the list below
     - id: ...
