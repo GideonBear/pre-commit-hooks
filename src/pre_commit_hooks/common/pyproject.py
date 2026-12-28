@@ -82,3 +82,9 @@ def get_group_requirements(
     yield from _iter_requirements(
         _get_str_specs(entries), project_name=_get_project_name(data)
     )
+
+
+def get_deptry_unused_packages(data: Mapping[str, object]) -> set[NormalizedName]:
+    deptry = _get_mapping(_get_mapping(data, "tool"), "deptry")
+    per_rule = _get_mapping(deptry, "per_rule_ignores")
+    return {canonicalize_name(pkg) for pkg in _get_str_specs(per_rule.get("DEP002"))}

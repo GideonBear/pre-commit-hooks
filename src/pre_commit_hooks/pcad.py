@@ -8,7 +8,11 @@ from typing import TYPE_CHECKING
 
 from packaging.utils import canonicalize_name
 
-from pre_commit_hooks.common.pyproject import get_group_requirements, get_requirements
+from pre_commit_hooks.common.pyproject import (
+    get_deptry_unused_packages,
+    get_group_requirements,
+    get_requirements,
+)
 from pre_commit_hooks.processors import FileProcessor
 from pre_commit_hooks.yaml import yaml
 
@@ -88,17 +92,20 @@ def _get_deptry_mapped_packages(
 def get_ignored_packages(
     pyproject_data: Mapping[str, object],
 ) -> set[NormalizedName]:
+    ignored = get_deptry_unused_packages(pyproject_data)
     tool = pyproject_data.get("tool")
     if not isinstance(tool, Mapping):
-        return set()
+        return ignored
 
     ignored_modules = _get_ignored_mypy_modules(tool)
     if not ignored_modules:
-        return set()
+        return ignored
 
-    return {
-        canonicalize_name(m) for m in ignored_modules
-    } | _get_deptry_mapped_packages(tool, ignored_modules)
+    return (
+        ignored
+        | {canonicalize_name(m) for m in ignored_modules}
+        | _get_deptry_mapped_packages(tool, ignored_modules)
+    )
 
 
 def merge_requirements(

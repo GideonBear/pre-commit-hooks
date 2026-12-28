@@ -97,6 +97,8 @@ For each dependency across `project.dependencies`, `project.optional-dependencie
 - Sets a lower bound (`>=`) for outdated stubs (dependencies with locked version newer than typeshed), and tightens the pin automatically once typeshed catches up
 - Automatically replaces obsolete stubs with their respective packages
 
+Packages listed in `[tool.deptry] per_rule_ignores.DEP002` are automatically excluded.
+
 Put `typecheck-group` before `uv-lock` and `pre-commit-additional-dependencies` in `.pre-commit-config.yaml` so updated
 stub pins are locked into `uv.lock` and then synced to `mypy`.
 
@@ -119,7 +121,8 @@ If you have a dependency group called `typecheck`, e.g. maintained by the `typec
 `pre-commit-additional-dependencies` will use those to replace the respective packages in `project.dependencies`.
 
 Packages with top-level `ignore_missing_imports = true` entries in `[tool.mypy] overrides` (including distribution names
-mapped via `[tool.deptry] package_module_name_map`) are automatically excluded.
+mapped via `[tool.deptry] package_module_name_map`), as well as packages listed in
+`[tool.deptry] per_rule_ignores.DEP002`, are automatically excluded.
 
 This hook messes up the formatting of `.pre-commit-config.yaml`. It's recommended to use `pre-commit-config-fmt` after
 this hook.

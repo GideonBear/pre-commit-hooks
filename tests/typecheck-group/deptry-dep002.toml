@@ -1,0 +1,10 @@
+[project]
+dependencies = [
+    "flask-cors==6.0.2",
+    "requests==2.32.5",
+]
+
+[tool.deptry]
+per_rule_ignores.DEP002 = [
+    "Flask_Cors",
+]

@@ -16,6 +16,7 @@ from tomlkit.items import Array, Table
 from tomlkit.toml_file import TOMLFile
 
 from pre_commit_hooks.common.pyproject import (
+    get_deptry_unused_packages,
     get_group_requirements,
     get_requirements,
 )
@@ -205,9 +206,14 @@ class Processor(FileProcessor):
         if not existing_tc:
             for req in get_group_requirements(data, "typecheck"):
                 existing_tc[canonicalize_name(req.name)] = (req, str(req))
-        merged_reqs = merge_upper_bounds(
-            get_requirements(data, exclude_groups=("typecheck",))
-        )
+        ignored = get_deptry_unused_packages(data)
+        merged_reqs = {
+            pak: bounds
+            for pak, bounds in merge_upper_bounds(
+                get_requirements(data, exclude_groups=("typecheck",))
+            ).items()
+            if pak not in ignored
+        }
 
         entries: list[StubEntry] = []
         for norm_name, upper_bounds in merged_reqs.items():

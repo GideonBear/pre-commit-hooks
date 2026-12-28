@@ -7,9 +7,11 @@ dependencies = [
     "python-dateutil>=2.9",
     "greenlet>=3.2",
     "idna>=3.10",
+    "ttconv>=1.0",
 ]
 
 [tool.deptry]
+per_rule_ignores.DEP002 = [ "TTConv" ]
 package_module_name_map.python-dateutil = "dateutil"
 
 [tool.mypy]
