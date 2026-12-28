@@ -12,6 +12,6 @@ dependencies = [
 
 [dependency-groups]
 typecheck = [
-    "types-zxcvb==4.4.*",
+    "types-zxcvbn==4.4.*",
     "types-xlrd~=1.2.0"
 ]
