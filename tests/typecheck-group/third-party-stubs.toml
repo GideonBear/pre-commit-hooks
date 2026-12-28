@@ -1,0 +1,12 @@
+[project]
+dependencies = [
+    "django>=6.1.4",
+    "pandas>=2.2",
+    "requests==2.32.5",
+]
+
+[dependency-groups]
+typecheck = [
+    "django-stubs>=6.1", # Keep existing pin
+    "types-ujson==5.10.*",
+]

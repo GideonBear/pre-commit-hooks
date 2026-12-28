@@ -37,6 +37,7 @@ test_cases = [
     *TC.out_double("groups.toml", include_groups=("dev",)),
     *TC.out_double("groups-default.toml"),
     *TC.out_double("deptry-dep002.toml"),
+    *TC.out_double("third-party-stubs.toml"),
     TC("pyproject-fmt.toml"),
 ]
 

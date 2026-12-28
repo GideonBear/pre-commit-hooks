@@ -47,6 +47,11 @@ class TypeshedPackage(TypedDict):
 
 type StubEntry = tuple[str, str | None]
 
+THIRD_PARTY_STUBS: dict[NormalizedName, NormalizedName] = {
+    canonicalize_name("django"): canonicalize_name("django-stubs"),
+    canonicalize_name("pandas"): canonicalize_name("pandas-stubs"),
+}
+
 
 def load_typeshed_data(path: Path | None) -> dict[NormalizedName, TypeshedPackage]:
     if path is None:
@@ -169,6 +174,34 @@ def build_typecheck_array(entries: list[StubEntry]) -> Array:
     return value
 
 
+def _read_existing_typecheck(
+    data: Mapping[str, object],
+) -> tuple[
+    dict[NormalizedName, tuple[Requirement, str]], dict[NormalizedName, StubEntry]
+]:
+    existing_tc: dict[NormalizedName, tuple[Requirement, str]] = {}
+    existing_entries: dict[NormalizedName, StubEntry] = {}
+    raw_entries: list[StubEntry] = []
+
+    dep_groups = data.get("dependency-groups")
+    if isinstance(dep_groups, Table):
+        tc_raw = dep_groups.get("typecheck")
+        if isinstance(tc_raw, Array):
+            raw_entries = read_existing_entries(tc_raw)
+    if not raw_entries:
+        raw_entries = [
+            (str(req), None) for req in get_group_requirements(data, "typecheck")
+        ]
+
+    for raw_spec, comment in raw_entries:
+        req = Requirement(raw_spec)
+        norm_tc = canonicalize_name(req.name)
+        existing_tc[norm_tc] = (req, raw_spec)
+        existing_entries[norm_tc] = (raw_spec, comment)
+
+    return existing_tc, existing_entries
+
+
 class Processor(FileProcessor):
     @classmethod
     def add_arguments(cls, parser: ArgumentParser) -> None:
@@ -202,17 +235,7 @@ class Processor(FileProcessor):
         self.include_groups = args.include_group
 
     def compute_entries(self, data: Mapping[str, object]) -> list[StubEntry]:
-        existing_tc: dict[NormalizedName, tuple[Requirement, str]] = {}
-        dep_groups = data.get("dependency-groups")
-        if isinstance(dep_groups, Table):
-            tc_raw = dep_groups.get("typecheck")
-            if isinstance(tc_raw, Array):
-                for raw_spec, _ in read_existing_entries(tc_raw):
-                    req = Requirement(raw_spec)
-                    existing_tc[canonicalize_name(req.name)] = (req, raw_spec)
-        if not existing_tc:
-            for req in get_group_requirements(data, "typecheck"):
-                existing_tc[canonicalize_name(req.name)] = (req, str(req))
+        existing_tc, existing_entries = _read_existing_typecheck(data)
         ignored = get_deptry_unused_packages(data)
         merged_reqs = {
             pak: bounds
@@ -225,14 +248,24 @@ class Processor(FileProcessor):
         entries: list[StubEntry] = []
         for norm_name, upper_bounds in merged_reqs.items():
             stub = self.typeshed.get(norm_name)
-            if stub is None:
+            if stub is not None:
+                locked_version = self.lockfile_versions.get(norm_name)
+                if locked_version is None:
+                    continue
+                entry = resolve_stub_entry(
+                    stub, locked_version, upper_bounds, existing_tc
+                )
+                if entry is not None:
+                    entries.append(entry)
                 continue
-            locked_version = self.lockfile_versions.get(norm_name)
-            if locked_version is None:
-                continue
-            entry = resolve_stub_entry(stub, locked_version, upper_bounds, existing_tc)
-            if entry is not None:
-                entries.append(entry)
+
+            third_party_stub = THIRD_PARTY_STUBS.get(norm_name)
+            if third_party_stub is not None:
+                entries.append(
+                    existing_entries.get(
+                        third_party_stub, (str(third_party_stub), None)
+                    )
+                )
         return entries
 
     @override

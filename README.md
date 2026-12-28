@@ -97,6 +97,7 @@ with `--include-group`:
 - Pins to the stub version range from typeshed (e.g. `==6.0.*`, `~=2.32.4`), propagating any upper bounds (`<`, `<=`) from `pyproject.toml`
 - Sets a lower bound (`>=`) for outdated stubs (dependencies with locked version newer than typeshed), and tightens the pin automatically once typeshed catches up
 - Automatically replaces obsolete stubs with their respective packages
+- Adds known third-party stubs like `django-stubs`
 
 Packages listed in `[tool.deptry] per_rule_ignores.DEP002` are automatically excluded.
 
