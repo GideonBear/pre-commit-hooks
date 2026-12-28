@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import tomllib
 from collections import defaultdict
+from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -26,6 +27,78 @@ if TYPE_CHECKING:
     class Args(pre_commit_hooks.processors.Args):
         pyproject: Path
         lockfile: Path
+
+
+def _get_ignored_mypy_modules(tool: Mapping[str, object]) -> set[str]:
+    mypy_cfg = tool.get("mypy")
+    overrides = mypy_cfg.get("overrides") if isinstance(mypy_cfg, Mapping) else None
+    if not isinstance(overrides, list):
+        return set()
+
+    ignored_modules: set[str] = set()
+    for override in overrides:
+        if (
+            not isinstance(override, Mapping)
+            or override.get("ignore_missing_imports") is not True
+        ):
+            continue
+        raw_modules = override.get("module")
+        module_list = (
+            [raw_modules]
+            if isinstance(raw_modules, str)
+            else raw_modules
+            if isinstance(raw_modules, list)
+            else []
+        )
+        for raw_mod in module_list:
+            if isinstance(raw_mod, str):
+                top_mod = raw_mod.removesuffix(".*")
+                if top_mod and "." not in top_mod:
+                    ignored_modules.add(top_mod)
+    return ignored_modules
+
+
+def _get_deptry_mapped_packages(
+    tool: Mapping[str, object],
+    ignored_modules: set[str],
+) -> set[NormalizedName]:
+    deptry_cfg = tool.get("deptry")
+    pkg_map = (
+        deptry_cfg.get("package_module_name_map")
+        if isinstance(deptry_cfg, Mapping)
+        else None
+    )
+    if not isinstance(pkg_map, Mapping):
+        return set()
+
+    mapped: set[NormalizedName] = set()
+    for pkg, mods in pkg_map.items():
+        if not isinstance(pkg, str):
+            continue
+        mod_list = (
+            [mods] if isinstance(mods, str) else mods if isinstance(mods, list) else []
+        )
+        if mod_list and all(
+            isinstance(m, str) and m in ignored_modules for m in mod_list
+        ):
+            mapped.add(canonicalize_name(pkg))
+    return mapped
+
+
+def get_ignored_packages(
+    pyproject_data: Mapping[str, object],
+) -> set[NormalizedName]:
+    tool = pyproject_data.get("tool")
+    if not isinstance(tool, Mapping):
+        return set()
+
+    ignored_modules = _get_ignored_mypy_modules(tool)
+    if not ignored_modules:
+        return set()
+
+    return {
+        canonicalize_name(m) for m in ignored_modules
+    } | _get_deptry_mapped_packages(tool, ignored_modules)
 
 
 def merge_requirements(
@@ -97,9 +170,14 @@ class Processor(FileProcessor):
         with args.pyproject.open("rb") as f:
             pyproject_data = tomllib.load(f)
 
-        merged_reqs = merge_requirements(
-            get_requirements(pyproject_data, exclude_groups=("typecheck",))
-        )
+        ignored = get_ignored_packages(pyproject_data)
+        merged_reqs = {
+            pak: extras
+            for pak, extras in merge_requirements(
+                get_requirements(pyproject_data, exclude_groups=("typecheck",))
+            ).items()
+            if pak not in ignored
+        }
         merged_tc = merge_requirements(
             get_group_requirements(pyproject_data, "typecheck")
         )

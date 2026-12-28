@@ -118,6 +118,9 @@ specifying `args: [.]` for the best experience.
 If you have a dependency group called `typecheck`, e.g. maintained by the `typecheck-group` hook,
 `pre-commit-additional-dependencies` will use those to replace the respective packages in `project.dependencies`.
 
+Packages with top-level `ignore_missing_imports = true` entries in `[tool.mypy] overrides` (including distribution names
+mapped via `[tool.deptry] package_module_name_map`) are automatically excluded.
+
 This hook messes up the formatting of `.pre-commit-config.yaml`. It's recommended to use `pre-commit-config-fmt` after
 this hook.
 

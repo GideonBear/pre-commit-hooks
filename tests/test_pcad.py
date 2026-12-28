@@ -25,6 +25,7 @@ test_cases = [
     *TC.out_double(
         "groups-and-extras.yaml", pyproject="groups-and-extras-pyproject.toml"
     ),
+    *TC.out_double("mypy-overrides.yaml", pyproject="mypy-overrides-pyproject.toml"),
 ]
 
 
