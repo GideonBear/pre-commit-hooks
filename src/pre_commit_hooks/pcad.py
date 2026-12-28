@@ -226,7 +226,7 @@ class Processor(FileProcessor):
                 lockfile_data = tomllib.load(f)
             lockfile_packages = {
                 canonicalize_name(package["name"]): package
-                for package in lockfile_data["package"]
+                for package in lockfile_data.get("package", [])
             }
         else:
             lockfile_packages = {}

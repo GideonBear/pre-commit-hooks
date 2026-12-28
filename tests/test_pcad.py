@@ -49,6 +49,12 @@ test_cases = [
         lockfile="missing.lock",
         scripts=("scripts",),
     ),
+    TC(
+        "scripts-out.yaml",
+        pyproject="scripts-pyproject.toml",
+        lockfile="empty.lock",
+        scripts=("scripts",),
+    ),
 ]
 
 

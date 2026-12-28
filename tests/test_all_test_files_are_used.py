@@ -25,6 +25,7 @@ def test_all_test_files_are_used() -> None:
     allow_unused_files = {
         # Any unmodifiable files entered with special args (e.g. --pyproject)
         here / "bumpsync/pyproject.toml",
+        here / "pcad/empty.lock",
         here / "pcad/groups-and-extras-pyproject.toml",
         here / "pcad/mypy-overrides-pyproject.toml",
         here / "pcad/normalize-pyproject.toml",
