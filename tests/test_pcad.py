@@ -16,11 +16,15 @@ class TC(TCFormatterBase):
         inp: str,
         *,
         pyproject: str = "pyproject.toml",
+        lockfile: str = "uv.lock",
         include_groups: tuple[str, ...] = (),
+        scripts: tuple[str, ...] = (),
     ) -> None:
-        args = ["--configs", inp, "--pyproject", pyproject, "--lockfile", "uv.lock"]
+        args = ["--configs", inp, "--pyproject", pyproject, "--lockfile", lockfile]
         for group in include_groups:
             args.extend(["--include-group", group])
+        if scripts:
+            args.extend(["--scripts", *scripts])
         super().__init__(inp, args)
 
 
@@ -39,6 +43,12 @@ test_cases = [
         "groups-excluded.yaml", pyproject="groups-and-extras-pyproject.toml"
     ),
     *TC.out_double("mypy-overrides.yaml", pyproject="mypy-overrides-pyproject.toml"),
+    *TC.out_double(
+        "scripts.yaml",
+        pyproject="scripts-pyproject.toml",
+        lockfile="missing.lock",
+        scripts=("scripts",),
+    ),
 ]
 
 

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.resources
+import itertools
 import json
 import tomllib
 from collections import defaultdict
@@ -19,6 +20,7 @@ from pre_commit_hooks.common.pyproject import (
     get_deptry_unused_packages,
     get_group_requirements,
     get_requirements,
+    get_script_requirements,
 )
 from pre_commit_hooks.common.stubs import load_third_party_stubs
 from pre_commit_hooks.processors import FileProcessor
@@ -37,6 +39,7 @@ if TYPE_CHECKING:
         lockfile: Path
         typeshed_data: Path | None
         include_group: list[str]
+        scripts: list[Path]
 
 
 class TypeshedPackage(TypedDict):
@@ -223,46 +226,69 @@ class Processor(FileProcessor):
             action="append",
             default=[],
         )
+        parser.add_argument(
+            "--scripts",
+            nargs="+",
+            type=Path,
+            default=[],
+        )
 
     def __init__(self, args: Args) -> None:
         super().__init__(args)
-        self.lockfile_versions = load_lockfile_versions(args.lockfile)
+        self.scripts = args.scripts
+        self.lockfile_versions = (
+            load_lockfile_versions(args.lockfile)
+            if args.lockfile.exists() or not args.scripts
+            else {}
+        )
         self.typeshed = load_typeshed_data(args.typeshed_data)
         self.third_party_stubs = load_third_party_stubs()
         self.include_groups = args.include_group
 
+    def _resolve_package_entry(
+        self,
+        norm_name: NormalizedName,
+        upper_bounds: list[str],
+        existing_tc: Mapping[NormalizedName, tuple[Requirement, str]],
+        existing_entries: Mapping[NormalizedName, StubEntry],
+    ) -> StubEntry | None:
+        stub = self.typeshed.get(norm_name)
+        if stub is not None:
+            locked_version = self.lockfile_versions.get(norm_name)
+            if locked_version is not None:
+                return resolve_stub_entry(
+                    stub, locked_version, upper_bounds, existing_tc
+                )
+            if self.scripts and stub["package_status"] != "OBSOLETE":
+                stub_name = canonicalize_name(stub["stub_distribution_name"])
+                return existing_entries.get(stub_name, (str(stub_name), None))
+            return None
+
+        third_party_stub = self.third_party_stubs.get(norm_name)
+        if third_party_stub is not None:
+            return existing_entries.get(third_party_stub, (str(third_party_stub), None))
+        return None
+
     def compute_entries(self, data: Mapping[str, object]) -> list[StubEntry]:
         existing_tc, existing_entries = _read_existing_typecheck(data)
         ignored = get_deptry_unused_packages(data)
+        all_reqs = itertools.chain(
+            get_requirements(data, include_groups=self.include_groups),
+            get_script_requirements(self.scripts),
+        )
         merged_reqs = {
             pak: bounds
-            for pak, bounds in merge_upper_bounds(
-                get_requirements(data, include_groups=self.include_groups)
-            ).items()
+            for pak, bounds in merge_upper_bounds(all_reqs).items()
             if pak not in ignored
         }
 
         entries: list[StubEntry] = []
         for norm_name, upper_bounds in merged_reqs.items():
-            stub = self.typeshed.get(norm_name)
-            if stub is not None:
-                locked_version = self.lockfile_versions.get(norm_name)
-                if locked_version is None:
-                    continue
-                entry = resolve_stub_entry(
-                    stub, locked_version, upper_bounds, existing_tc
-                )
-                if entry is not None:
-                    entries.append(entry)
-                continue
-
-            third_party_stub = self.third_party_stubs.get(norm_name)
-            if third_party_stub is not None:
-                entries.append(
-                    existing_entries.get(
-                        third_party_stub, (str(third_party_stub), None)
-                    )
-                )
+            entry = self._resolve_package_entry(
+                norm_name, upper_bounds, existing_tc, existing_entries
+            )
+            if entry is not None:
+                entries.append(entry)
         return entries
 
     @override

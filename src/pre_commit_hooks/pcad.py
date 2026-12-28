@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import itertools
 import tomllib
 from collections import defaultdict
 from collections.abc import Mapping
@@ -12,6 +13,7 @@ from pre_commit_hooks.common.pyproject import (
     get_deptry_unused_packages,
     get_group_requirements,
     get_requirements,
+    get_script_requirements,
 )
 from pre_commit_hooks.common.stubs import load_third_party_stubs
 from pre_commit_hooks.processors import FileProcessor
@@ -33,6 +35,7 @@ if TYPE_CHECKING:
         pyproject: Path
         lockfile: Path
         include_group: list[str]
+        scripts: list[Path]
 
 
 def _get_ignored_mypy_modules(tool: Mapping[str, object]) -> set[str]:
@@ -156,13 +159,13 @@ def resolve_requirements(
 def format_dep(
     norm_pak: NormalizedName,
     extras: set[NormalizedName],
-    lockfile_packages: dict[NormalizedName, dict[str, str]],
+    lockfile_packages: Mapping[NormalizedName, Mapping[str, str]],
 ) -> str:
-    lockfile_version = lockfile_packages[norm_pak]["version"]
-    if extras:
-        extras_str = ",".join(sorted(extras))
-        return f"{norm_pak}[{extras_str}]=={lockfile_version}"
-    return f"{norm_pak}=={lockfile_version}"
+    name = f"{norm_pak}[{",".join(sorted(extras))}]" if extras else str(norm_pak)
+    lockfile_pkg = lockfile_packages.get(norm_pak)
+    if lockfile_pkg is None:
+        return name
+    return f"{name}=={lockfile_pkg["version"]}"
 
 
 class Processor(FileProcessor):
@@ -190,6 +193,12 @@ class Processor(FileProcessor):
             action="append",
             default=[],
         )
+        parser.add_argument(
+            "--scripts",
+            nargs="+",
+            type=Path,
+            default=[],
+        )
 
     def __init__(self, args: Args) -> None:
         super().__init__(args)
@@ -198,11 +207,13 @@ class Processor(FileProcessor):
             pyproject_data = tomllib.load(f)
 
         ignored = get_ignored_packages(pyproject_data)
+        all_reqs = itertools.chain(
+            get_requirements(pyproject_data, include_groups=args.include_group),
+            get_script_requirements(args.scripts),
+        )
         merged_reqs = {
             pak: extras
-            for pak, extras in merge_requirements(
-                get_requirements(pyproject_data, include_groups=args.include_group)
-            ).items()
+            for pak, extras in merge_requirements(all_reqs).items()
             if pak not in ignored
         }
         merged_tc = merge_requirements(
@@ -210,12 +221,15 @@ class Processor(FileProcessor):
         )
         resolved = resolve_requirements(merged_reqs, merged_tc)
 
-        with args.lockfile.open("rb") as f:
-            lockfile_data = tomllib.load(f)
-        lockfile_packages = {
-            canonicalize_name(package["name"]): package
-            for package in lockfile_data["package"]
-        }
+        if args.lockfile.exists() or not args.scripts:
+            with args.lockfile.open("rb") as f:
+                lockfile_data = tomllib.load(f)
+            lockfile_packages = {
+                canonicalize_name(package["name"]): package
+                for package in lockfile_data["package"]
+            }
+        else:
+            lockfile_packages = {}
 
         self.additional_deps = [
             format_dep(norm_pak, extras, lockfile_packages)

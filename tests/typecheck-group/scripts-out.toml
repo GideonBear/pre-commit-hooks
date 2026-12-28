@@ -1,0 +1,9 @@
+[tool.mypy]
+strict = true
+
+[dependency-groups]
+typecheck = [
+    "types-requests",
+    "django-stubs",
+    "lxml-stubs",
+]

@@ -1,0 +1,5 @@
+[dependency-groups]
+typecheck = ["types-keyboard"]
+
+[tool.mypy]
+overrides = [{ module = "termdown.*", ignore_missing_imports = true }]

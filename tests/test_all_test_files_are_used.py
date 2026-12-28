@@ -30,7 +30,10 @@ def test_all_test_files_are_used() -> None:
         here / "pcad/normalize-pyproject.toml",
         here / "pcad/pyproject.toml",
         here / "pcad/remove-pyproject.toml",
+        here / "pcad/scripts",
+        here / "pcad/scripts-pyproject.toml",
         here / "pcad/uv.lock",
+        here / "typecheck-group/scripts",
         here / "typecheck-group/typeshed.json",
         here / "typecheck-group/uv.lock",
         # Any tests whose output is not clean

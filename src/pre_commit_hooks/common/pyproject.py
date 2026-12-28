@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import re
+import tomllib
 from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING
 
@@ -9,8 +11,14 @@ from packaging.utils import canonicalize_name
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Iterator
+    from pathlib import Path
 
     from packaging.utils import NormalizedName
+
+
+_PEP723_RE = re.compile(
+    r"(?m)^# /// (?P<type>[a-zA-Z0-9-]+)$\s(?P<content>(^#(| .*)$\s)+)^# ///$"
+)
 
 
 def parse_requirement(spec: str) -> Requirement:
@@ -113,3 +121,28 @@ def get_deptry_unused_packages(data: Mapping[str, object]) -> set[NormalizedName
     deptry = _get_mapping(_get_mapping(data, "tool"), "deptry")
     per_rule = _get_mapping(deptry, "per_rule_ignores")
     return {canonicalize_name(pkg) for pkg in _get_str_specs(per_rule.get("DEP002"))}
+
+
+def _iter_script_files(paths: Iterable[Path]) -> Iterator[Path]:
+    for path in paths:
+        if path.is_dir():
+            yield from sorted(p for p in path.rglob("*.py") if p.is_file())
+        else:
+            yield path
+
+
+def _parse_pep723_script(text: str) -> Mapping[str, object]:
+    blocks = [m for m in _PEP723_RE.finditer(text) if m.group("type") == "script"]
+    if not blocks:
+        return {}
+    content = "".join(
+        line[2:] if line.startswith("# ") else line[1:]
+        for line in blocks[0].group("content").splitlines(keepends=True)
+    )
+    return tomllib.loads(content)
+
+
+def get_script_requirements(paths: Iterable[Path]) -> Iterator[Requirement]:
+    for script_file in _iter_script_files(paths):
+        metadata = _parse_pep723_script(script_file.read_text(encoding="utf-8"))
+        yield from map(parse_requirement, _get_str_specs(metadata.get("dependencies")))

@@ -110,6 +110,9 @@ stub pins are locked into `uv.lock` and then synced to `mypy`.
 - `--lockfile` (default `uv.lock`): path to `uv.lock`.
 - `--include-group`: dependency group to include (may be passed multiple times). `[dependency-groups]` are excluded by
   default.
+- `--scripts`: PEP 723 Python script file(s) or directory(ies) to scan for inline `# /// script` dependencies. When no
+  `uv.lock` is present, matching non-obsolete stubs are added unpinned. (Override `files:` in `.pre-commit-config.yaml`
+  to also trigger on script changes.)
 
 ## `pre-commit-additional-dependencies`
 
@@ -138,6 +141,8 @@ this hook.
 - `--lockfile` (default `uv.lock`): path to `uv.lock`.
 - `--include-group`: dependency group to include (may be passed multiple times). `[dependency-groups]` are excluded by
   default.
+- `--scripts`: PEP 723 Python script file(s) or directory(ies) to scan for inline `# /// script` dependencies (emitted
+  unpinned when not in `uv.lock`). (Override `files:` in `.pre-commit-config.yaml` to also trigger on script changes.)
 
 ## `pre-commit-ci-skip`
 
