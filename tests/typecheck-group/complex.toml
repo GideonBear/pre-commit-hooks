@@ -5,7 +5,8 @@ dependencies = [
     # Any upper bounds (like <2) are propagated.
 
     "playwright==1.57.0",  # No stubs
-    "ujson==5.11.0",  # Obsolete stubs
+    "ujson==5.11.0",  # Obsolete stubs (locked version newer than ==5.10.*)
+    "pyRFC3339==2.0.1",  # Obsolete stubs, but locked version still matches ~=2.0.1
 
     # Up-to-date:
     # Case insensitive
