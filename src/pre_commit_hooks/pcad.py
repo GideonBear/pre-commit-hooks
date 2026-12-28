@@ -117,9 +117,16 @@ def resolve_requirements(
 ) -> dict[NormalizedName, set[NormalizedName]]:
     resolved: defaultdict[NormalizedName, set[NormalizedName]] = defaultdict(set)
     for norm_pak, extras in merged_reqs.items():
-        for tc_name, tc_extras in merged_tc.items():
-            # Normally types-X, sometimes types-X-ts
-            if norm_pak in tc_name:
+        # Normally types-X, sometimes types-X-ts (e.g. types-pika-ts) or X-stubs
+        candidates = (
+            canonicalize_name(f"types-{norm_pak}"),
+            canonicalize_name(f"types-{norm_pak}-ts"),
+            canonicalize_name(f"{norm_pak}-stubs"),
+            norm_pak,
+        )
+        for tc_name in candidates:
+            if tc_name in merged_tc:
+                tc_extras = merged_tc[tc_name]
                 combined_extras = (
                     extras | tc_extras if tc_name == norm_pak else tc_extras
                 )

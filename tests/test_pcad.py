@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import pytest
 import responses
+from packaging.utils import canonicalize_name
 
 from pre_commit_hooks import pcad
 from tests.base import TCFormatterBase
@@ -37,3 +38,23 @@ test_cases = [
 @responses.activate
 def test_pcad(test_case: TC) -> None:
     test_case.run()
+
+
+def test_resolve_requirements_exact_stub_matching() -> None:
+    merged_reqs = {
+        canonicalize_name("flask"): set(),
+        canonicalize_name("flask-migrate"): set(),
+        canonicalize_name("pika"): set(),
+        canonicalize_name("django"): set(),
+    }
+    merged_tc = {
+        canonicalize_name("types-flask-migrate"): set(),
+        canonicalize_name("types-pika-ts"): set(),
+        canonicalize_name("django-stubs"): set(),
+    }
+    assert pcad.resolve_requirements(merged_reqs, merged_tc) == {
+        canonicalize_name("flask"): set(),
+        canonicalize_name("types-flask-migrate"): set(),
+        canonicalize_name("types-pika-ts"): set(),
+        canonicalize_name("django-stubs"): set(),
+    }
