@@ -49,7 +49,7 @@ repos:
         exclude: ^tests/base\.py$|^tests/[a-z-]*/.*.py$
 
   - repo: https://github.com/GideonBear/pre-commit-hooks
-    rev: v4.1.0
+    rev: v5.0.0
     hooks:
       # General
       - id: gha-pin
@@ -140,8 +140,6 @@ repos:
           - ruamel-yaml==0.19.1
           - termcolor==3.4.0
           - tomlkit==0.14.0
-          - pytest==9.2.0
-          - responses==0.26.3
 
   - repo: https://github.com/tox-dev/pyproject-fmt
     rev: v2.31.3
