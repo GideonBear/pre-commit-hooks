@@ -108,4 +108,5 @@
   description: Maintains a typechecking dependency group
   entry: typecheck-group
   language: python
-  files: ^pyproject.toml$
+  pass_filenames: false
+  files: ^pyproject\.toml$|^uv\.lock$|^\.pre-commit-config\.yaml$

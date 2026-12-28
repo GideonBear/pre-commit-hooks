@@ -13,7 +13,14 @@ class TC(TCFormatterBase):
     def __init__(self, inp: str) -> None:
         super().__init__(
             inp,
-            [inp, "--lockfile", "uv.lock", "--typeshed-data", "typeshed.json"],
+            [
+                "--pyproject",
+                inp,
+                "--lockfile",
+                "uv.lock",
+                "--typeshed-data",
+                "typeshed.json",
+            ],
         )
 
 

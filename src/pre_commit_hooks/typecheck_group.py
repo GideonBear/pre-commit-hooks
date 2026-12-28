@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import importlib
+import importlib.resources
 import json
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, override
@@ -54,7 +54,13 @@ def load_typeshed_data(path: Path | None) -> dict[NormalizedName, TypeshedPackag
 class Processor(FileProcessor):
     @classmethod
     def add_arguments(cls, parser: ArgumentParser) -> None:
-        super().add_arguments(parser)
+        parser.add_argument(
+            "--pyproject",
+            dest="files",
+            nargs="*",
+            default=[Path("pyproject.toml")],
+            type=Path,
+        )
         parser.add_argument(
             "--lockfile",
             type=Path,
