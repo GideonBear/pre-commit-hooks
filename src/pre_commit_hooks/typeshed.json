@@ -1,0 +1,1202 @@
+[
+    {
+        "package_name": "aiofiles",
+        "stub_distribution_name": "types-aiofiles",
+        "version": "==25.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "antlr4-python3-runtime",
+        "stub_distribution_name": "types-antlr4-python3-runtime",
+        "version": "==4.13.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "assertpy",
+        "stub_distribution_name": "types-assertpy",
+        "version": "==1.1.*",
+        "package_status": "OBSOLETE"
+    },
+    {
+        "package_name": "atheris",
+        "stub_distribution_name": "types-atheris",
+        "version": "==3.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Authlib",
+        "stub_distribution_name": "types-Authlib",
+        "version": "==1.9.12",
+        "package_status": "OBSOLETE"
+    },
+    {
+        "package_name": "aws-xray-sdk",
+        "stub_distribution_name": "types-aws-xray-sdk",
+        "version": "==2.16.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "behave",
+        "stub_distribution_name": "types-behave",
+        "version": "==1.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "bleach",
+        "stub_distribution_name": "types-bleach",
+        "version": "==6.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "boltons",
+        "stub_distribution_name": "types-boltons",
+        "version": "==26.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "braintree",
+        "stub_distribution_name": "types-braintree",
+        "version": "==4.48.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "capturer",
+        "stub_distribution_name": "types-capturer",
+        "version": "==3.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "cffi",
+        "stub_distribution_name": "types-cffi",
+        "version": "==2.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "channels",
+        "stub_distribution_name": "types-channels",
+        "version": "==4.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "chevron",
+        "stub_distribution_name": "types-chevron",
+        "version": "==0.14.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "click-default-group",
+        "stub_distribution_name": "types-click-default-group",
+        "version": "==1.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "click-log",
+        "stub_distribution_name": "types-click-log",
+        "version": "==0.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "click-shell",
+        "stub_distribution_name": "types-click-shell",
+        "version": "==2.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "click-web",
+        "stub_distribution_name": "types-click-web",
+        "version": "==0.8.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "colorama",
+        "stub_distribution_name": "types-colorama",
+        "version": "==0.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "colorful",
+        "stub_distribution_name": "types-colorful",
+        "version": "==0.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "console-menu",
+        "stub_distribution_name": "types-console-menu",
+        "version": "==0.8.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "convertdate",
+        "stub_distribution_name": "types-convertdate",
+        "version": "==2.5.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "croniter",
+        "stub_distribution_name": "types-croniter",
+        "version": "==8.0.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "datauri",
+        "stub_distribution_name": "types-datauri",
+        "version": "==1.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "dateparser",
+        "stub_distribution_name": "types-dateparser",
+        "version": "==1.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "defusedxml",
+        "stub_distribution_name": "types-defusedxml",
+        "version": "==0.7.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Deprecated",
+        "stub_distribution_name": "types-Deprecated",
+        "version": "~=1.3.1",
+        "package_status": "OBSOLETE"
+    },
+    {
+        "package_name": "dirhash",
+        "stub_distribution_name": "types-dirhash",
+        "version": "==0.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "django-filter",
+        "stub_distribution_name": "types-django-filter",
+        "version": "==26.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "django-import-export",
+        "stub_distribution_name": "types-django-import-export",
+        "version": "==4.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "docker",
+        "stub_distribution_name": "types-docker",
+        "version": "==7.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "dockerfile-parse",
+        "stub_distribution_name": "types-dockerfile-parse",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "docutils",
+        "stub_distribution_name": "types-docutils",
+        "version": "==0.23.2",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "editdistance",
+        "stub_distribution_name": "types-editdistance",
+        "version": "==0.8.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "entrypoints",
+        "stub_distribution_name": "types-entrypoints",
+        "version": "==0.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "ephem",
+        "stub_distribution_name": "types-ephem",
+        "version": "==4.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "et_xmlfile",
+        "stub_distribution_name": "types-et_xmlfile",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "fanstatic",
+        "stub_distribution_name": "types-fanstatic",
+        "version": "==1.8.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "first",
+        "stub_distribution_name": "types-first",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "flake8",
+        "stub_distribution_name": "types-flake8",
+        "version": "==7.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "flake8-bugbear",
+        "stub_distribution_name": "types-flake8-bugbear",
+        "version": "==26.12.18",
+        "package_status": "OUT_OF_DATE"
+    },
+    {
+        "package_name": "flake8-builtins",
+        "stub_distribution_name": "types-flake8-builtins",
+        "version": "==3.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "flake8-docstrings",
+        "stub_distribution_name": "types-flake8-docstrings",
+        "version": "==1.7.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "flake8-rst-docstrings",
+        "stub_distribution_name": "types-flake8-rst-docstrings",
+        "version": "==0.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "flake8-simplify",
+        "stub_distribution_name": "types-flake8-simplify",
+        "version": "==0.31.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Flask-Migrate",
+        "stub_distribution_name": "types-Flask-Migrate",
+        "version": "==4.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Flask-SocketIO",
+        "stub_distribution_name": "types-Flask-SocketIO",
+        "version": "==5.7.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "gdb",
+        "stub_distribution_name": "types-gdb",
+        "version": "==16.3.*",
+        "package_status": "NOT_ON_PYPI"
+    },
+    {
+        "package_name": "geojson",
+        "stub_distribution_name": "types-geojson",
+        "version": "==3.3.0",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "geopandas",
+        "stub_distribution_name": "types-geopandas",
+        "version": "==1.2.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "gevent",
+        "stub_distribution_name": "types-gevent",
+        "version": "==26.9.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "google-cloud-ndb",
+        "stub_distribution_name": "types-google-cloud-ndb",
+        "version": "==2.7.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "greenlet",
+        "stub_distribution_name": "types-greenlet",
+        "version": "==3.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "grpcio",
+        "stub_distribution_name": "types-grpcio",
+        "version": "~=1.86.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "grpcio-channelz",
+        "stub_distribution_name": "types-grpcio-channelz",
+        "version": "==1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "grpcio-health-checking",
+        "stub_distribution_name": "types-grpcio-health-checking",
+        "version": "==1.86.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "grpcio-reflection",
+        "stub_distribution_name": "types-grpcio-reflection",
+        "version": "==1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "grpcio-status",
+        "stub_distribution_name": "types-grpcio-status",
+        "version": "==1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "gunicorn",
+        "stub_distribution_name": "types-gunicorn",
+        "version": "==27.0.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "hdbcli",
+        "stub_distribution_name": "types-hdbcli",
+        "version": "==2.31.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "hnswlib",
+        "stub_distribution_name": "types-hnswlib",
+        "version": "==0.8.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "html5lib",
+        "stub_distribution_name": "types-html5lib",
+        "version": "==1.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "httplib2",
+        "stub_distribution_name": "types-httplib2",
+        "version": "==0.32.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "httpretty",
+        "stub_distribution_name": "types-httpretty",
+        "version": "==1.1.4",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "hvac",
+        "stub_distribution_name": "types-hvac",
+        "version": "==2.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "ibm-db",
+        "stub_distribution_name": "types-ibm-db",
+        "version": "==3.4.0",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "inifile",
+        "stub_distribution_name": "types-inifile",
+        "version": "==0.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "JACK-Client",
+        "stub_distribution_name": "types-JACK-Client",
+        "version": "==0.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Jetson.GPIO",
+        "stub_distribution_name": "types-Jetson.GPIO",
+        "version": "==2.1.13",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "jmespath",
+        "stub_distribution_name": "types-jmespath",
+        "version": "==1.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "jsonnet",
+        "stub_distribution_name": "types-jsonnet",
+        "version": "==0.22.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "jsonschema",
+        "stub_distribution_name": "types-jsonschema",
+        "version": "~=4.26.0",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "jwcrypto",
+        "stub_distribution_name": "types-jwcrypto",
+        "version": "==1.6.4",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "kafka-python",
+        "stub_distribution_name": "types-kafka-python",
+        "version": "==3.0.13",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "keyboard",
+        "stub_distribution_name": "types-keyboard",
+        "version": "==0.13.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "ldap3",
+        "stub_distribution_name": "types-ldap3",
+        "version": "==2.9.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "lunardate",
+        "stub_distribution_name": "types-lunardate",
+        "version": "==0.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "lupa",
+        "stub_distribution_name": "types-lupa",
+        "version": "==2.9.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "lzstring",
+        "stub_distribution_name": "types-lzstring",
+        "version": "==1.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "m3u8",
+        "stub_distribution_name": "types-m3u8",
+        "version": "==6.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Markdown",
+        "stub_distribution_name": "types-Markdown",
+        "version": "~=3.11.4",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "mock",
+        "stub_distribution_name": "types-mock",
+        "version": "==5.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "msal",
+        "stub_distribution_name": "types-msal",
+        "version": "==1.40.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "mypy-extensions",
+        "stub_distribution_name": "types-mypy-extensions",
+        "version": "==1.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "mysqlclient",
+        "stub_distribution_name": "types-mysqlclient",
+        "version": "==2.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "nanoid",
+        "stub_distribution_name": "types-nanoid",
+        "version": "==2.0.0",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "nanoleafapi",
+        "stub_distribution_name": "types-nanoleafapi",
+        "version": "==2.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "netaddr",
+        "stub_distribution_name": "types-netaddr",
+        "version": "==1.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "netifaces",
+        "stub_distribution_name": "types-netifaces",
+        "version": "==0.11.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "networkx",
+        "stub_distribution_name": "types-networkx",
+        "version": "==3.7",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "oauthlib",
+        "stub_distribution_name": "types-oauthlib",
+        "version": "==4.0.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "objgraph",
+        "stub_distribution_name": "types-objgraph",
+        "version": "==3.7.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "olefile",
+        "stub_distribution_name": "types-olefile",
+        "version": "==0.47.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "openpyxl",
+        "stub_distribution_name": "types-openpyxl",
+        "version": "==3.1.5",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "opentracing",
+        "stub_distribution_name": "types-opentracing",
+        "version": "==2.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "paramiko",
+        "stub_distribution_name": "types-paramiko",
+        "version": "==5.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "parsimonious",
+        "stub_distribution_name": "types-parsimonious",
+        "version": "==0.11.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "passpy",
+        "stub_distribution_name": "types-passpy",
+        "version": "==1.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "peewee",
+        "stub_distribution_name": "types-peewee",
+        "version": "==4.5.3",
+        "package_status": "OUT_OF_DATE"
+    },
+    {
+        "package_name": "pep8-naming",
+        "stub_distribution_name": "types-pep8-naming",
+        "version": "==0.15.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pexpect",
+        "stub_distribution_name": "types-pexpect",
+        "version": "==4.9.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pika",
+        "stub_distribution_name": "types-pika-ts",
+        "version": "==1.4.*",
+        "package_status": "OBSOLETE"
+    },
+    {
+        "package_name": "polib",
+        "stub_distribution_name": "types-polib",
+        "version": "==1.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pony",
+        "stub_distribution_name": "types-pony",
+        "version": "~=0.7.20",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "portpicker",
+        "stub_distribution_name": "types-portpicker",
+        "version": "==1.6.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "protobuf",
+        "stub_distribution_name": "types-protobuf",
+        "version": "~=7.37.0",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "psutil",
+        "stub_distribution_name": "types-psutil",
+        "version": "==7.2.2",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "psycopg2",
+        "stub_distribution_name": "types-psycopg2",
+        "version": "==2.9.13",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "punq",
+        "stub_distribution_name": "types-punq",
+        "version": "==0.8.*",
+        "package_status": "OBSOLETE"
+    },
+    {
+        "package_name": "pyasn1",
+        "stub_distribution_name": "types-pyasn1",
+        "version": "==0.6.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyaudio",
+        "stub_distribution_name": "types-pyaudio",
+        "version": "==0.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "PyAutoGUI",
+        "stub_distribution_name": "types-PyAutoGUI",
+        "version": "==0.9.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pycocotools",
+        "stub_distribution_name": "types-pycocotools",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pycups",
+        "stub_distribution_name": "types-pycups",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pycurl",
+        "stub_distribution_name": "types-pycurl",
+        "version": "==7.49.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyfarmhash",
+        "stub_distribution_name": "types-pyfarmhash",
+        "version": "==0.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyflakes",
+        "stub_distribution_name": "types-pyflakes",
+        "version": "==4.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Pygments",
+        "stub_distribution_name": "types-Pygments",
+        "version": "==2.21.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyinstaller",
+        "stub_distribution_name": "types-pyinstaller",
+        "version": "~=6.22.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyjks",
+        "stub_distribution_name": "types-pyjks",
+        "version": "==20.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyluach",
+        "stub_distribution_name": "types-pyluach",
+        "version": "==2.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "PyMeeus",
+        "stub_distribution_name": "types-PyMeeus",
+        "version": "==0.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "PyMySQL",
+        "stub_distribution_name": "types-PyMySQL",
+        "version": "~=1.2.4",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pynput",
+        "stub_distribution_name": "types-pynput",
+        "version": "~=1.8.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyogrio",
+        "stub_distribution_name": "types-pyogrio",
+        "version": "==0.13.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyperclip",
+        "stub_distribution_name": "types-pyperclip",
+        "version": "==1.11.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyphen",
+        "stub_distribution_name": "types-pyphen",
+        "version": "==0.19.0",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "PyScreeze",
+        "stub_distribution_name": "types-PyScreeze",
+        "version": "==1.0.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyserial",
+        "stub_distribution_name": "types-pyserial",
+        "version": "==3.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "PySocks",
+        "stub_distribution_name": "types-PySocks",
+        "version": "==1.7.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pytest-lazy-fixture",
+        "stub_distribution_name": "types-pytest-lazy-fixture",
+        "version": "==0.6.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "python-crontab",
+        "stub_distribution_name": "types-python-crontab",
+        "version": "==3.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "python-dateutil",
+        "stub_distribution_name": "types-python-dateutil",
+        "version": "==2.9.*",
+        "package_status": "OUT_OF_DATE"
+    },
+    {
+        "package_name": "python-gnupg",
+        "stub_distribution_name": "types-python-gnupg",
+        "version": "~=0.5.7",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "python-http-client",
+        "stub_distribution_name": "types-python-http-client",
+        "version": "==3.3.7",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "python-jenkins",
+        "stub_distribution_name": "types-python-jenkins",
+        "version": "~=1.8.3",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "python-jose",
+        "stub_distribution_name": "types-python-jose",
+        "version": "==3.5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "python-nmap",
+        "stub_distribution_name": "types-python-nmap",
+        "version": "==0.7.*",
+        "package_status": "OUT_OF_DATE"
+    },
+    {
+        "package_name": "python-xlib",
+        "stub_distribution_name": "types-python-xlib",
+        "version": "==0.33.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pytz",
+        "stub_distribution_name": "types-pytz",
+        "version": "==2026.6",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pywin32",
+        "stub_distribution_name": "types-pywin32",
+        "version": "==312.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "pyxdg",
+        "stub_distribution_name": "types-pyxdg",
+        "version": "==0.28.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "PyYAML",
+        "stub_distribution_name": "types-PyYAML",
+        "version": "==6.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "qrbill",
+        "stub_distribution_name": "types-qrbill",
+        "version": "==1.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "qrcode",
+        "stub_distribution_name": "types-qrcode",
+        "version": "==8.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "rasterio",
+        "stub_distribution_name": "types-rasterio",
+        "version": "==1.5.2",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "ratelimit",
+        "stub_distribution_name": "types-ratelimit",
+        "version": "==2.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "regex",
+        "stub_distribution_name": "types-regex",
+        "version": "==2026.12.28",
+        "package_status": "OUT_OF_DATE"
+    },
+    {
+        "package_name": "reportlab",
+        "stub_distribution_name": "types-reportlab",
+        "version": "==5.1.3",
+        "package_status": "OUT_OF_DATE"
+    },
+    {
+        "package_name": "requests-oauthlib",
+        "stub_distribution_name": "types-requests-oauthlib",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "resampy",
+        "stub_distribution_name": "types-resampy",
+        "version": "==0.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "retry",
+        "stub_distribution_name": "types-retry",
+        "version": "==0.9.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "rfc3339-validator",
+        "stub_distribution_name": "types-rfc3339-validator",
+        "version": "==0.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "RPi.GPIO",
+        "stub_distribution_name": "types-RPi.GPIO",
+        "version": "==0.7.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "s2clientprotocol",
+        "stub_distribution_name": "types-s2clientprotocol",
+        "version": "==5.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "scp",
+        "stub_distribution_name": "types-scp",
+        "version": "==0.16.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "seaborn",
+        "stub_distribution_name": "types-seaborn",
+        "version": "==0.13.2",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "Send2Trash",
+        "stub_distribution_name": "types-Send2Trash",
+        "version": "==2.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "setuptools",
+        "stub_distribution_name": "types-setuptools",
+        "version": "==84.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "shapely",
+        "stub_distribution_name": "types-shapely",
+        "version": "==2.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "simple-websocket",
+        "stub_distribution_name": "types-simple-websocket",
+        "version": "==1.1.*",
+        "package_status": "OBSOLETE"
+    },
+    {
+        "package_name": "simplejson",
+        "stub_distribution_name": "types-simplejson",
+        "version": "==4.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "singledispatch",
+        "stub_distribution_name": "types-singledispatch",
+        "version": "==4.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "six",
+        "stub_distribution_name": "types-six",
+        "version": "==1.17.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "slumber",
+        "stub_distribution_name": "types-slumber",
+        "version": "==0.7.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "str2bool",
+        "stub_distribution_name": "types-str2bool",
+        "version": "==1.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "tabulate",
+        "stub_distribution_name": "types-tabulate",
+        "version": "==0.10.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "tensorflow",
+        "stub_distribution_name": "types-tensorflow",
+        "version": "~=2.22.0",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "TgCrypto",
+        "stub_distribution_name": "types-TgCrypto",
+        "version": "==1.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "tinycss2",
+        "stub_distribution_name": "types-tinycss2",
+        "version": "==1.5.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "titlecase",
+        "stub_distribution_name": "types-titlecase",
+        "version": "==2.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "toml",
+        "stub_distribution_name": "types-toml",
+        "version": "==0.10.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "toposort",
+        "stub_distribution_name": "types-toposort",
+        "version": "==1.10",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "tqdm",
+        "stub_distribution_name": "types-tqdm",
+        "version": "==4.70.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "translationstring",
+        "stub_distribution_name": "types-translationstring",
+        "version": "==1.4.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "ttkthemes",
+        "stub_distribution_name": "types-ttkthemes",
+        "version": "==3.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "tzdata",
+        "stub_distribution_name": "types-tzdata",
+        "version": "==2026.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "unidiff",
+        "stub_distribution_name": "types-unidiff",
+        "version": "==0.7.*",
+        "package_status": "OBSOLETE"
+    },
+    {
+        "package_name": "untangle",
+        "stub_distribution_name": "types-untangle",
+        "version": "==1.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "user-agents",
+        "stub_distribution_name": "types-user-agents",
+        "version": "==2.2.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "usersettings",
+        "stub_distribution_name": "types-usersettings",
+        "version": "==1.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "uWSGI",
+        "stub_distribution_name": "types-uWSGI",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "vobject",
+        "stub_distribution_name": "types-vobject",
+        "version": "~=0.9.13",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "waitress",
+        "stub_distribution_name": "types-waitress",
+        "version": "~=3.0.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "watchpoints",
+        "stub_distribution_name": "types-watchpoints",
+        "version": "==0.2.5",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "webencodings",
+        "stub_distribution_name": "types-webencodings",
+        "version": "==0.6.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "WebOb",
+        "stub_distribution_name": "types-WebOb",
+        "version": "~=1.8.11",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "WebTest",
+        "stub_distribution_name": "types-WebTest",
+        "version": "==3.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "whatthepatch",
+        "stub_distribution_name": "types-whatthepatch",
+        "version": "==1.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "workalendar",
+        "stub_distribution_name": "types-workalendar",
+        "version": "==17.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "WTForms",
+        "stub_distribution_name": "types-WTForms",
+        "version": "==3.3.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "wurlitzer",
+        "stub_distribution_name": "types-wurlitzer",
+        "version": "==3.1.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "www-authenticate",
+        "stub_distribution_name": "types-www-authenticate",
+        "version": "==0.9.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "xdgenvpy",
+        "stub_distribution_name": "types-xdgenvpy",
+        "version": "==3.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "xlrd",
+        "stub_distribution_name": "types-xlrd",
+        "version": "==2.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "xmldiff",
+        "stub_distribution_name": "types-xmldiff",
+        "version": "==3.0.*",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "xmltodict",
+        "stub_distribution_name": "types-xmltodict",
+        "version": "~=1.1.1",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "yt-dlp",
+        "stub_distribution_name": "types-yt-dlp",
+        "version": "==2026.12.12",
+        "package_status": "UP_TO_DATE"
+    },
+    {
+        "package_name": "zstd",
+        "stub_distribution_name": "types-zstd",
+        "version": "~=1.5.7.3",
+        "package_status": "OUT_OF_DATE"
+    },
+    {
+        "package_name": "zxcvbn",
+        "stub_distribution_name": "types-zxcvbn",
+        "version": "==4.5.*",
+        "package_status": "UP_TO_DATE"
+    }
+]

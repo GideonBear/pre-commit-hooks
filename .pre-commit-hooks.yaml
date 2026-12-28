@@ -102,3 +102,11 @@
   entry: pre-commit-config-fmt
   language: python
   files: ^.pre-commit-config.yaml$
+
+- id: typecheck-group
+  name: typecheck-group
+  description: Maintains a typechecking dependency group
+  entry: typecheck-group
+  language: python
+  pass_filenames: false
+  files: ^pyproject\.toml$|^uv\.lock$|^\.pre-commit-config\.yaml$

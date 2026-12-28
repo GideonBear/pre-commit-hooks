@@ -30,6 +30,8 @@ def test_all_test_files_are_used() -> None:
         here / "pcad/pyproject.toml",
         here / "pcad/remove-pyproject.toml",
         here / "pcad/uv.lock",
+        here / "typecheck-group/typeshed.json",
+        here / "typecheck-group/uv.lock",
         # Any tests whose output is not clean
         here / "gha/workflow-out.yml",
     }

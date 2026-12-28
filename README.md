@@ -85,6 +85,26 @@ Formats function declarations accordingly, and fixes whitespace.
 
 Fails if you don't have `set -euo pipefail` at the top of your shell script.
 
+## `typecheck-group`
+
+Maintains a `[dependency-groups] typecheck` group in `pyproject.toml` with matching
+[typeshed](https://github.com/python/typeshed) stub packages (`types-*`) for your dependencies, using locked versions
+from `uv.lock` and bundled [typeshed-stats](https://github.com/AlexWaygood/typeshed-stats) metadata.
+
+For each dependency across `project.dependencies`, `project.optional-dependencies`, and other `dependency-groups`:
+
+- Pins to the stub version range from typeshed (e.g. `==6.0.*`, `~=2.32.4`), propagating any upper bounds (`<`, `<=`) from `pyproject.toml`
+- Sets a lower bound (`>=`) for outdated stubs (dependencies with locked version newer than typeshed), and tightens the pin automatically once typeshed catches up
+- Automatically replaces obsolete stubs with their respective packages
+
+Put `typecheck-group` before `uv-lock` and `pre-commit-additional-dependencies` in `.pre-commit-config.yaml` so updated
+stub pins are locked into `uv.lock` and then synced to `mypy`.
+
+### Command line arguments
+
+- `--pyproject` (default `pyproject.toml`): path(s) to `pyproject.toml`.
+- `--lockfile` (default `uv.lock`): path to `uv.lock`.
+
 ## `pre-commit-additional-dependencies`
 
 Syncs packages in `pyproject.toml` to `mypy`'s `additional_dependencies` in `.pre-commit-config.yaml`, using the version
