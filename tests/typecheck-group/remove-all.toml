@@ -1,0 +1,13 @@
+[project]
+dependencies = [
+    "ujson==5.11.0",  # Obsolete stubs
+]
+
+[dependency-groups]
+dev = [
+    "playwright==1.57.0",
+]
+typecheck = [
+    "types-requests~=2.32.4",
+    "types-ujson==5.10.*",
+]

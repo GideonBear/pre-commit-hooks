@@ -1,0 +1,13 @@
+[project]
+dependencies = [
+    "flask-Cors==6.0.2",  # ==6.0.*
+    "ujson==5.11.0",  # Obsolete stubs
+]
+
+[dependency-groups]
+dev = [
+    "playwright==1.57.0",
+]
+typecheck = [
+    "types-flask-cors==6.0.*",
+]

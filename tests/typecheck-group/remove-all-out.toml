@@ -1,0 +1,9 @@
+[project]
+dependencies = [
+    "ujson==5.11.0",  # Obsolete stubs
+]
+
+[dependency-groups]
+dev = [
+    "playwright==1.57.0",
+]
