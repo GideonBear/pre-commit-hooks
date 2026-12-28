@@ -76,6 +76,9 @@ lint.ignore = [
     "redefined-loop-name",               # (project) Re-assignments are really convenient here
     "suspicious-subprocess-import",      # Uses of subprocess are rejected, no need to reject the imports as well
 ]
+lint.per-file-ignores."scripts/**/*.py" = [
+    "implicit-namespace-package", # Scripts are not a package
+]
 lint.per-file-ignores."tests/**/*.py" = [
     "assert",                     # Assert is allowed in tests
     "FBT",                        # We don't care about boolean parameters in tests

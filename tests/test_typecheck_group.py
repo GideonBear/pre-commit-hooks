@@ -11,7 +11,10 @@ class TC(TCFormatterBase):
     hook_module = typecheck_group
 
     def __init__(self, inp: str) -> None:
-        super().__init__(inp, [inp, "--lockfile", "uv.lock"])
+        super().__init__(
+            inp,
+            [inp, "--lockfile", "uv.lock", "--typeshed-data", "typeshed.json"],
+        )
 
 
 test_cases = [
