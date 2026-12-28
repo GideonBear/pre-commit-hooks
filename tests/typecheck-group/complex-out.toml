@@ -41,7 +41,6 @@ dependencies = [
     "xlrd>=1.2.0,<2",  # ==2.0.*
 ]
 
-
 [dependency-groups]
 typecheck = [
     "types-pyrfc3339~=2.0.1",
@@ -51,10 +50,10 @@ typecheck = [
     "types-grpcio==1.*",
     "types-s2clientprotocol==5.*",
     "types-str2bool==1.1.*,<2",
-    "types-pyperclip>=1.9",  # Waiting for stubs to support 1.11.0
-    "types-protobuf>=6.32.1",  # Waiting for stubs to support 6.33.4
-    "types-docutils>=0.22.3",  # Waiting for stubs to support 0.22.4
-    "types-cffi>=1.17,<3",  # Waiting for stubs to support 2.0.0
+    "types-pyperclip>=1.9", # Waiting for stubs to support 1.11.0
+    "types-protobuf>=6.32.1", # Waiting for stubs to support 6.33.4
+    "types-docutils>=0.22.3", # Waiting for stubs to support 0.22.4
+    "types-cffi>=1.17,<3", # Waiting for stubs to support 2.0.0
     "types-zxcvbn==4.*",
     "types-xmltodict==1.*",
     "types-xlrd==1.*,<2",

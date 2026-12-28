@@ -145,12 +145,21 @@ def read_existing_entries(array: Array) -> list[StubEntry]:
     return entries
 
 
+def entries_match(existing: list[StubEntry], expected: list[StubEntry]) -> bool:
+    # Compare order-insensitively using parsed Requirements so pyproject-fmt
+    # reformatting (sorting, trailing-zero stripping, comment alignment) does
+    # not cause a hook fight.
+    return len(existing) == len(expected) and {
+        (Requirement(spec), comment) for spec, comment in existing
+    } == {(Requirement(spec), comment) for spec, comment in expected}
+
+
 def build_typecheck_array(entries: list[StubEntry]) -> Array:
     lines = ["["]
     for spec, comment in entries:
         line = f"    {json.dumps(spec)},"
         if comment is not None:
-            line += f"  # {comment}"
+            line += f" # {comment}"
         lines.append(line)
     lines.append("]")
     value = tomlkit.value("\n".join(lines))
@@ -243,9 +252,8 @@ class Processor(FileProcessor):
                 toml_file.write(data)
             return
 
-        if (
-            isinstance(existing_array, Array)
-            and read_existing_entries(existing_array) == entries
+        if isinstance(existing_array, Array) and entries_match(
+            read_existing_entries(existing_array), entries
         ):
             return
 
@@ -253,7 +261,6 @@ class Processor(FileProcessor):
         if isinstance(dep_groups, Table):
             dep_groups["typecheck"] = new_array
         else:
-            data.add(tomlkit.nl())
             data.add(tomlkit.nl())
             new_table = tomlkit.table()
             new_table["typecheck"] = new_array

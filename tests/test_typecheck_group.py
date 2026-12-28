@@ -33,6 +33,7 @@ test_cases = [
     *TC.out_double("remove-all.toml"),
     *TC.out_double("remove-only-group.toml"),
     *TC.out_double("groups.toml"),
+    TC("pyproject-fmt.toml"),
 ]
 
 

@@ -1,0 +1,13 @@
+[project]
+dependencies = [
+  "pyperclip==1.11",
+  "flask-cors==6.0.2",
+  "cffi>=2,<3",
+]
+
+[dependency-groups]
+typecheck = [
+  "types-cffi>=1.17.0,<3",   # Waiting for stubs to support 2.0.0
+  "types-flask-cors==6.0.*",
+  "types-pyperclip>=1.9.0",  # Waiting for stubs to support 1.11.0
+]
