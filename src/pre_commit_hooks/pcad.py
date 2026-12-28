@@ -5,9 +5,9 @@ from collections import defaultdict
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
 
+from pre_commit_hooks.common.pyproject import get_group_requirements, get_requirements
 from pre_commit_hooks.processors import FileProcessor
 from pre_commit_hooks.yaml import yaml
 
@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from argparse import ArgumentParser
     from collections.abc import Iterable
 
+    from packaging.requirements import Requirement
     from packaging.utils import NormalizedName
     from ruamel.yaml import CommentedMap  # type: ignore[attr-defined]
 
@@ -27,27 +28,12 @@ if TYPE_CHECKING:
         lockfile: Path
 
 
-def parse_requirement(spec: str) -> Requirement:
-    requirement = Requirement(spec)
-    if requirement.url:
-        msg = "Requirement urls not supported"
-        raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
-    if requirement.marker:
-        msg = "Requirement markers not supported"
-        raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
-    return requirement
-
-
 def merge_requirements(
-    specs: Iterable[str],
-    *,
-    project_name: NormalizedName | None,
+    reqs: Iterable[Requirement],
 ) -> dict[NormalizedName, set[NormalizedName]]:
     merged: defaultdict[NormalizedName, set[NormalizedName]] = defaultdict(set)
-    for req in map(parse_requirement, specs):
+    for req in reqs:
         norm_pak = canonicalize_name(req.name)
-        if norm_pak == project_name:
-            continue
         merged[norm_pak].update(canonicalize_name(e) for e in req.extras)
     return merged
 
@@ -111,24 +97,12 @@ class Processor(FileProcessor):
         with args.pyproject.open("rb") as f:
             pyproject_data = tomllib.load(f)
 
-        project = pyproject_data.get("project", {})
-        project_name = canonicalize_name(project["name"]) if "name" in project else None
-
-        raw_requirements: list[str] = list(project.get("dependencies", []))
-        for extra_deps in project.get("optional-dependencies", {}).values():
-            raw_requirements.extend(extra_deps)
-
-        raw_typecheck: list[str] = []
-        for group_name, entries in pyproject_data.get("dependency-groups", {}).items():
-            # PEP 735 {"include-group": ...} dicts are skipped since all groups are read
-            group_specs = [entry for entry in entries if isinstance(entry, str)]
-            if group_name == "typecheck":
-                raw_typecheck.extend(group_specs)
-            else:
-                raw_requirements.extend(group_specs)
-
-        merged_reqs = merge_requirements(raw_requirements, project_name=project_name)
-        merged_tc = merge_requirements(raw_typecheck, project_name=project_name)
+        merged_reqs = merge_requirements(
+            get_requirements(pyproject_data, exclude_groups=("typecheck",))
+        )
+        merged_tc = merge_requirements(
+            get_group_requirements(pyproject_data, "typecheck")
+        )
         resolved = resolve_requirements(merged_reqs, merged_tc)
 
         with args.lockfile.open("rb") as f:

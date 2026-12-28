@@ -1,0 +1,17 @@
+[project]
+dependencies = [
+    # Keep in mind specifiers are ignored, only the lockfile matters
+
+    # Pinned to old versions, up-to-date stubs:
+    # These are the only situations in which we use the previous specifier
+    # We don't know anything about prior versions
+    "zxcvbn==4.4.28",  # ==4.5.*
+    # We don't know anything about prior versions
+    "xlrd==1.2.0",  # ==2.0.*
+]
+
+[dependency-groups]
+typecheck = [
+    "types-zxcvb==4.4.*",
+    "types-xlrd~=1.2.0"
+]
