@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import tomllib
+from collections import defaultdict
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -13,6 +14,7 @@ from pre_commit_hooks.yaml import yaml
 
 if TYPE_CHECKING:
     from argparse import ArgumentParser
+    from collections.abc import Iterable
 
     from packaging.utils import NormalizedName
     from ruamel.yaml import CommentedMap  # type: ignore[attr-defined]
@@ -23,6 +25,63 @@ if TYPE_CHECKING:
     class Args(pre_commit_hooks.processors.Args):
         pyproject: Path
         lockfile: Path
+
+
+def parse_requirement(spec: str) -> Requirement:
+    requirement = Requirement(spec)
+    if requirement.url:
+        msg = "Requirement urls not supported"
+        raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+    if requirement.marker:
+        msg = "Requirement markers not supported"
+        raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+    return requirement
+
+
+def merge_requirements(
+    specs: Iterable[str],
+    *,
+    project_name: NormalizedName | None,
+) -> dict[NormalizedName, set[NormalizedName]]:
+    merged: defaultdict[NormalizedName, set[NormalizedName]] = defaultdict(set)
+    for req in map(parse_requirement, specs):
+        norm_pak = canonicalize_name(req.name)
+        if norm_pak == project_name:
+            continue
+        merged[norm_pak].update(canonicalize_name(e) for e in req.extras)
+    return merged
+
+
+def resolve_requirements(
+    merged_reqs: dict[NormalizedName, set[NormalizedName]],
+    merged_tc: dict[NormalizedName, set[NormalizedName]],
+) -> dict[NormalizedName, set[NormalizedName]]:
+    resolved: defaultdict[NormalizedName, set[NormalizedName]] = defaultdict(set)
+    for norm_pak, extras in merged_reqs.items():
+        for tc_name, tc_extras in merged_tc.items():
+            # Normally types-X, sometimes types-X-ts
+            if norm_pak in tc_name:
+                combined_extras = (
+                    extras | tc_extras if tc_name == norm_pak else tc_extras
+                )
+                resolved[tc_name].update(combined_extras)
+                break
+        else:
+            resolved[norm_pak].update(extras)
+
+    return resolved
+
+
+def format_dep(
+    norm_pak: NormalizedName,
+    extras: set[NormalizedName],
+    lockfile_packages: dict[NormalizedName, dict[str, str]],
+) -> str:
+    lockfile_version = lockfile_packages[norm_pak]["version"]
+    if extras:
+        extras_str = ",".join(sorted(extras))
+        return f"{norm_pak}[{extras_str}]=={lockfile_version}"
+    return f"{norm_pak}=={lockfile_version}"
 
 
 class Processor(FileProcessor):
@@ -52,24 +111,25 @@ class Processor(FileProcessor):
         with args.pyproject.open("rb") as f:
             pyproject_data = tomllib.load(f)
 
-        requirements = list(map(Requirement, pyproject_data["project"]["dependencies"]))
-        for requirement in requirements:
-            if requirement.url:
-                msg = "Requirement urls not supported"
-                raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
-            if requirement.marker:
-                msg = "Requirement markers not supported"
-                raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
+        project = pyproject_data.get("project", {})
+        project_name = canonicalize_name(project["name"]) if "name" in project else None
 
-        if (
-            "dependency-groups" in pyproject_data
-            and "typecheck" in pyproject_data["dependency-groups"]
-        ):
-            self.typecheck_requirements = list(
-                map(Requirement, pyproject_data["dependency-groups"]["typecheck"])
-            )
-        else:
-            self.typecheck_requirements = []
+        raw_requirements: list[str] = list(project.get("dependencies", []))
+        for extra_deps in project.get("optional-dependencies", {}).values():
+            raw_requirements.extend(extra_deps)
+
+        raw_typecheck: list[str] = []
+        for group_name, entries in pyproject_data.get("dependency-groups", {}).items():
+            # PEP 735 {"include-group": ...} dicts are skipped since all groups are read
+            group_specs = [entry for entry in entries if isinstance(entry, str)]
+            if group_name == "typecheck":
+                raw_typecheck.extend(group_specs)
+            else:
+                raw_requirements.extend(group_specs)
+
+        merged_reqs = merge_requirements(raw_requirements, project_name=project_name)
+        merged_tc = merge_requirements(raw_typecheck, project_name=project_name)
+        resolved = resolve_requirements(merged_reqs, merged_tc)
 
         with args.lockfile.open("rb") as f:
             lockfile_data = tomllib.load(f)
@@ -79,24 +139,9 @@ class Processor(FileProcessor):
         }
 
         self.additional_deps = [
-            self.get_dep(requirement.name, lockfile_packages)
-            for requirement in requirements
+            format_dep(norm_pak, extras, lockfile_packages)
+            for norm_pak, extras in resolved.items()
         ]
-
-    def get_dep(
-        self, pak: str, lockfile_packages: dict[NormalizedName, dict[str, str]]
-    ) -> str:
-        norm_pak = canonicalize_name(pak)
-        for tc_req in self.typecheck_requirements:
-            # Normally types-X, sometimes types-X-ts
-            tc_name = canonicalize_name(tc_req.name)
-            if norm_pak in tc_name:
-                norm_pak = tc_name
-                break
-
-        lockfile_version = lockfile_packages[norm_pak]["version"]
-
-        return f"{norm_pak}=={lockfile_version}"
 
     def process_file_path_internal(self, file: Path, *, logger: Logger) -> None:  # ruff:ignore[unused-method-argument]
         with file.open("rb") as f:
