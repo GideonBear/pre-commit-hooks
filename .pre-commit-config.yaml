@@ -49,13 +49,14 @@ repos:
         exclude: ^tests/(add_mock|base).py$|^tests/[a-z-]*/.*.py$
 
   - repo: https://github.com/GideonBear/pre-commit-hooks
-    rev: v3.0.0
+    rev: v4.0.0
     hooks:
       # General
       - id: gha-pin
         exclude: ^tests/
       - id: pre-commit-ci-skip
       # Python
+      - id: typecheck-group
       - id: pre-commit-additional-dependencies
       # Specific
       - id: bumpsync
