@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import pytest
 import responses
+from packaging.specifiers import Specifier
+from packaging.version import Version
 
 from pre_commit_hooks import typecheck_group
 from tests.base import TCFormatterBase
@@ -47,3 +49,14 @@ test_cases = [
 @responses.activate
 def test_typecheck_group(test_case: TC) -> None:
     test_case.run()
+
+
+def test_bundled_typeshed_data_is_valid() -> None:
+    data = typecheck_group.load_typeshed_data(None)
+    assert data
+    for stub in data.values():
+        assert stub["package_name"]
+        assert stub["stub_distribution_name"]
+        assert stub["package_status"]
+        spec = Specifier(stub["version"])
+        Version(spec.version.removesuffix(".*"))
