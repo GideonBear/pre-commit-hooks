@@ -21,6 +21,7 @@ test_cases = [
     *TC.out_double("remove.yaml", pyproject="remove-pyproject.toml"),
     *TC.out_double("sort.yaml"),
     *TC.out_double("extra.yaml"),
+    *TC.out_double("normalize.yaml", pyproject="normalize-pyproject.toml"),
 ]
 
 

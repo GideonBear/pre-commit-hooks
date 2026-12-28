@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-import re
 import tomllib
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 from packaging.requirements import Requirement
+from packaging.utils import canonicalize_name
 
 from pre_commit_hooks.processors import FileProcessor
 from pre_commit_hooks.yaml import yaml
@@ -14,6 +14,7 @@ from pre_commit_hooks.yaml import yaml
 if TYPE_CHECKING:
     from argparse import ArgumentParser
 
+    from packaging.utils import NormalizedName
     from ruamel.yaml import CommentedMap  # type: ignore[attr-defined]
 
     import pre_commit_hooks
@@ -22,10 +23,6 @@ if TYPE_CHECKING:
     class Args(pre_commit_hooks.processors.Args):
         pyproject: Path
         lockfile: Path
-
-
-def normalize_package(name: str) -> str:
-    return re.sub(r"[-_.]+", "-", name).lower()
 
 
 class Processor(FileProcessor):
@@ -77,7 +74,8 @@ class Processor(FileProcessor):
         with args.lockfile.open("rb") as f:
             lockfile_data = tomllib.load(f)
         lockfile_packages = {
-            package["name"]: package for package in lockfile_data["package"]
+            canonicalize_name(package["name"]): package
+            for package in lockfile_data["package"]
         }
 
         self.additional_deps = [
@@ -85,16 +83,20 @@ class Processor(FileProcessor):
             for requirement in requirements
         ]
 
-    def get_dep(self, pak: str, lockfile_packages: dict[str, dict[str, str]]) -> str:
+    def get_dep(
+        self, pak: str, lockfile_packages: dict[NormalizedName, dict[str, str]]
+    ) -> str:
+        norm_pak = canonicalize_name(pak)
         for tc_req in self.typecheck_requirements:
             # Normally types-X, sometimes types-X-ts
-            if pak.lower() in tc_req.name.lower():
-                pak = tc_req.name
+            tc_name = canonicalize_name(tc_req.name)
+            if norm_pak in tc_name:
+                norm_pak = tc_name
                 break
 
-        lockfile_version = lockfile_packages[pak.lower()]["version"]
+        lockfile_version = lockfile_packages[norm_pak]["version"]
 
-        return f"{pak}=={lockfile_version}"
+        return f"{norm_pak}=={lockfile_version}"
 
     def process_file_path_internal(self, file: Path, *, logger: Logger) -> None:  # ruff:ignore[unused-method-argument]
         with file.open("rb") as f:

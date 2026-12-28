@@ -1,0 +1,10 @@
+[project]
+dependencies = [
+    "Cron_Converter>=1.3",
+    "Requests>=2.32.5",
+]
+
+[dependency-groups]
+typecheck = [
+    "types_requests~=2.32.4",
+]
