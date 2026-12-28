@@ -11,10 +11,17 @@ from tests.base import TCFormatterBase
 class TC(TCFormatterBase):
     hook_module = pcad
 
-    def __init__(self, inp: str, *, pyproject: str = "pyproject.toml") -> None:
-        super().__init__(
-            inp, ["--configs", inp, "--pyproject", pyproject, "--lockfile", "uv.lock"]
-        )
+    def __init__(
+        self,
+        inp: str,
+        *,
+        pyproject: str = "pyproject.toml",
+        include_groups: tuple[str, ...] = (),
+    ) -> None:
+        args = ["--configs", inp, "--pyproject", pyproject, "--lockfile", "uv.lock"]
+        for group in include_groups:
+            args.extend(["--include-group", group])
+        super().__init__(inp, args)
 
 
 test_cases = [
@@ -24,7 +31,12 @@ test_cases = [
     *TC.out_double("extra.yaml"),
     *TC.out_double("normalize.yaml", pyproject="normalize-pyproject.toml"),
     *TC.out_double(
-        "groups-and-extras.yaml", pyproject="groups-and-extras-pyproject.toml"
+        "groups-and-extras.yaml",
+        pyproject="groups-and-extras-pyproject.toml",
+        include_groups=("test",),
+    ),
+    *TC.out_double(
+        "groups-excluded.yaml", pyproject="groups-and-extras-pyproject.toml"
     ),
     *TC.out_double("mypy-overrides.yaml", pyproject="mypy-overrides-pyproject.toml"),
 ]

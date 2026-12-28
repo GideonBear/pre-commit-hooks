@@ -91,7 +91,8 @@ Maintains a `[dependency-groups] typecheck` group in `pyproject.toml` with match
 [typeshed](https://github.com/python/typeshed) stub packages (`types-*`) for your dependencies, using locked versions
 from `uv.lock` and bundled [typeshed-stats](https://github.com/AlexWaygood/typeshed-stats) metadata.
 
-For each dependency across `project.dependencies`, `project.optional-dependencies`, and other `dependency-groups`:
+For each dependency across `project.dependencies`, `project.optional-dependencies`, and any `dependency-groups` opted in
+with `--include-group`:
 
 - Pins to the stub version range from typeshed (e.g. `==6.0.*`, `~=2.32.4`), propagating any upper bounds (`<`, `<=`) from `pyproject.toml`
 - Sets a lower bound (`>=`) for outdated stubs (dependencies with locked version newer than typeshed), and tightens the pin automatically once typeshed catches up
@@ -106,6 +107,8 @@ stub pins are locked into `uv.lock` and then synced to `mypy`.
 
 - `--pyproject` (default `pyproject.toml`): path(s) to `pyproject.toml`.
 - `--lockfile` (default `uv.lock`): path to `uv.lock`.
+- `--include-group`: dependency group to include (may be passed multiple times). `[dependency-groups]` are excluded by
+  default.
 
 ## `pre-commit-additional-dependencies`
 
@@ -126,6 +129,14 @@ mapped via `[tool.deptry] package_module_name_map`), as well as packages listed 
 
 This hook messes up the formatting of `.pre-commit-config.yaml`. It's recommended to use `pre-commit-config-fmt` after
 this hook.
+
+### Command line arguments
+
+- `--configs` (default `.pre-commit-config.yaml`): path(s) to pre-commit config file(s).
+- `--pyproject` (default `pyproject.toml`): path to `pyproject.toml`.
+- `--lockfile` (default `uv.lock`): path to `uv.lock`.
+- `--include-group`: dependency group to include (may be passed multiple times). `[dependency-groups]` are excluded by
+  default.
 
 ## `pre-commit-ci-skip`
 

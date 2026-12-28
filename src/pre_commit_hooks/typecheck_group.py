@@ -35,6 +35,7 @@ if TYPE_CHECKING:
     class Args(pre_commit_hooks.processors.Args):
         lockfile: Path
         typeshed_data: Path | None
+        include_group: list[str]
 
 
 class TypeshedPackage(TypedDict):
@@ -188,11 +189,17 @@ class Processor(FileProcessor):
             type=Path,
             default=None,
         )
+        parser.add_argument(
+            "--include-group",
+            action="append",
+            default=[],
+        )
 
     def __init__(self, args: Args) -> None:
         super().__init__(args)
         self.lockfile_versions = load_lockfile_versions(args.lockfile)
         self.typeshed = load_typeshed_data(args.typeshed_data)
+        self.include_groups = args.include_group
 
     def compute_entries(self, data: Mapping[str, object]) -> list[StubEntry]:
         existing_tc: dict[NormalizedName, tuple[Requirement, str]] = {}
@@ -210,7 +217,7 @@ class Processor(FileProcessor):
         merged_reqs = {
             pak: bounds
             for pak, bounds in merge_upper_bounds(
-                get_requirements(data, exclude_groups=("typecheck",))
+                get_requirements(data, include_groups=self.include_groups)
             ).items()
             if pak not in ignored
         }

@@ -1,0 +1,19 @@
+[project]
+dependencies = [
+    "flask-cors==6.0.2",
+]
+
+[project.optional-dependencies]
+web = [
+    "requests==2.32.5",
+]
+
+[dependency-groups]
+dev = [
+    "flask-cors<7",
+    "str2bool>=1.1,<2",
+]
+typecheck = [
+    "types-flask-cors==6.0.*",
+    "types-requests~=2.32.4",
+]

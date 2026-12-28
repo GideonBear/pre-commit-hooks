@@ -52,24 +52,49 @@ def _iter_requirements(
         yield req
 
 
+def _iter_group_specs(
+    dep_groups: Mapping[str, object],
+    group_names: Iterable[str],
+    *,
+    seen: set[str] | None = None,
+) -> Iterator[str]:
+    if seen is None:
+        seen = set()
+    for group_name in group_names:
+        if group_name in seen:
+            continue
+        seen.add(group_name)
+        entries = dep_groups.get(group_name)
+        if not isinstance(entries, Sequence) or isinstance(entries, (str, bytes)):
+            continue
+        for entry in entries:
+            if isinstance(entry, str):
+                yield entry
+            elif isinstance(entry, Mapping):
+                included = entry.get("include-group")
+                if isinstance(included, str):
+                    yield from _iter_group_specs(dep_groups, (included,), seen=seen)
+
+
 def get_requirements(
     data: Mapping[str, object],
     *,
-    exclude_groups: Iterable[str] = (),
+    include_groups: Iterable[str] = (),
 ) -> Iterator[Requirement]:
     project = _get_mapping(data, "project")
     project_name = _get_project_name(data)
-    excluded = set(exclude_groups)
 
     raw_specs = list(_get_str_specs(project.get("dependencies")))
     for extra_deps in _get_mapping(project, "optional-dependencies").values():
         raw_specs.extend(_get_str_specs(extra_deps))
 
-    for group_name, entries in _get_mapping(data, "dependency-groups").items():
-        if group_name in excluded:
-            continue
-        # PEP 735 {"include-group": ...} dicts are skipped since all groups are read
-        raw_specs.extend(_get_str_specs(entries))
+    raw_specs.extend(
+        _iter_group_specs(
+            _get_mapping(data, "dependency-groups"),
+            include_groups,
+            seen={"typecheck"},
+        )
+    )
 
     yield from _iter_requirements(raw_specs, project_name=project_name)
 

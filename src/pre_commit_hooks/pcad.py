@@ -31,6 +31,7 @@ if TYPE_CHECKING:
     class Args(pre_commit_hooks.processors.Args):
         pyproject: Path
         lockfile: Path
+        include_group: list[str]
 
 
 def _get_ignored_mypy_modules(tool: Mapping[str, object]) -> set[str]:
@@ -177,6 +178,11 @@ class Processor(FileProcessor):
             type=Path,
             default=Path("uv.lock"),
         )
+        parser.add_argument(
+            "--include-group",
+            action="append",
+            default=[],
+        )
 
     def __init__(self, args: Args) -> None:
         super().__init__(args)
@@ -188,7 +194,7 @@ class Processor(FileProcessor):
         merged_reqs = {
             pak: extras
             for pak, extras in merge_requirements(
-                get_requirements(pyproject_data, exclude_groups=("typecheck",))
+                get_requirements(pyproject_data, include_groups=args.include_group)
             ).items()
             if pak not in ignored
         }

@@ -10,18 +10,18 @@ from tests.base import TCFormatterBase
 class TC(TCFormatterBase):
     hook_module = typecheck_group
 
-    def __init__(self, inp: str) -> None:
-        super().__init__(
+    def __init__(self, inp: str, *, include_groups: tuple[str, ...] = ()) -> None:
+        args = [
+            "--pyproject",
             inp,
-            [
-                "--pyproject",
-                inp,
-                "--lockfile",
-                "uv.lock",
-                "--typeshed-data",
-                "typeshed.json",
-            ],
-        )
+            "--lockfile",
+            "uv.lock",
+            "--typeshed-data",
+            "typeshed.json",
+        ]
+        for group in include_groups:
+            args.extend(["--include-group", group])
+        super().__init__(inp, args)
 
 
 test_cases = [
@@ -32,7 +32,8 @@ test_cases = [
     *TC.out_double("remove.toml"),
     *TC.out_double("remove-all.toml"),
     *TC.out_double("remove-only-group.toml"),
-    *TC.out_double("groups.toml"),
+    *TC.out_double("groups.toml", include_groups=("dev",)),
+    *TC.out_double("groups-default.toml"),
     *TC.out_double("deptry-dep002.toml"),
     TC("pyproject-fmt.toml"),
 ]

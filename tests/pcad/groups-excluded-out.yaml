@@ -1,0 +1,16 @@
+repos:
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.19.0
+    hooks:
+      - id: mypy
+        pass_filenames: false # Check all files to be thorough
+        args: [.]
+        additional_dependencies:
+          - playwright==1.56.0
+          - urllib3[brotli,socks,zstd]==2.5.0
+          - certifi==2025.11.12
+
+  - repo: https://github.com/GideonBear/pre-commit-hooks
+    rev: v1.1.1
+    hooks:
+      - id: pre-commit-additional-dependencies
