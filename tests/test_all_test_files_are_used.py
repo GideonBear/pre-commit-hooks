@@ -49,7 +49,9 @@ def test_all_test_files_are_used() -> None:
     for hook in here.iterdir():
         if not hook.is_dir() or hook.name in {"mocks", "__pycache__"}:
             continue
-        unused_files.update(file for file in hook.iterdir())
+        unused_files.update(
+            file for file in hook.iterdir() if file.name not in {".ruff_cache"}
+        )
 
     bad_files = unused_files - used_files - allow_unused_files
     if bad_files:
