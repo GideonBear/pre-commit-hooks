@@ -13,6 +13,7 @@ from pre_commit_hooks.common.pyproject import (
     get_group_requirements,
     get_requirements,
 )
+from pre_commit_hooks.common.stubs import load_third_party_stubs
 from pre_commit_hooks.processors import FileProcessor
 from pre_commit_hooks.yaml import yaml
 
@@ -122,16 +123,22 @@ def merge_requirements(
 def resolve_requirements(
     merged_reqs: dict[NormalizedName, set[NormalizedName]],
     merged_tc: dict[NormalizedName, set[NormalizedName]],
+    third_party_stubs: Mapping[NormalizedName, NormalizedName] | None = None,
 ) -> dict[NormalizedName, set[NormalizedName]]:
+    if third_party_stubs is None:
+        third_party_stubs = load_third_party_stubs()
     resolved: defaultdict[NormalizedName, set[NormalizedName]] = defaultdict(set)
     for norm_pak, extras in merged_reqs.items():
-        # Normally types-X, sometimes types-X-ts (e.g. types-pika-ts) or X-stubs
-        candidates = (
+        # Normally types-X, sometimes types-X-ts (e.g. types-pika-ts), X-stubs,
+        # or a known mapping in third_party_stubs.toml (e.g. celery -> celery-types)
+        candidates = [
             canonicalize_name(f"types-{norm_pak}"),
             canonicalize_name(f"types-{norm_pak}-ts"),
             canonicalize_name(f"{norm_pak}-stubs"),
             norm_pak,
-        )
+        ]
+        if (mapped := third_party_stubs.get(norm_pak)) is not None:
+            candidates.insert(0, mapped)
         for tc_name in candidates:
             if tc_name in merged_tc:
                 tc_extras = merged_tc[tc_name]

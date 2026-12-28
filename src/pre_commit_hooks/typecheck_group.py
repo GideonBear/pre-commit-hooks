@@ -20,6 +20,7 @@ from pre_commit_hooks.common.pyproject import (
     get_group_requirements,
     get_requirements,
 )
+from pre_commit_hooks.common.stubs import load_third_party_stubs
 from pre_commit_hooks.processors import FileProcessor
 
 
@@ -46,11 +47,6 @@ class TypeshedPackage(TypedDict):
 
 
 type StubEntry = tuple[str, str | None]
-
-THIRD_PARTY_STUBS: dict[NormalizedName, NormalizedName] = {
-    canonicalize_name("django"): canonicalize_name("django-stubs"),
-    canonicalize_name("pandas"): canonicalize_name("pandas-stubs"),
-}
 
 
 def load_typeshed_data(path: Path | None) -> dict[NormalizedName, TypeshedPackage]:
@@ -232,6 +228,7 @@ class Processor(FileProcessor):
         super().__init__(args)
         self.lockfile_versions = load_lockfile_versions(args.lockfile)
         self.typeshed = load_typeshed_data(args.typeshed_data)
+        self.third_party_stubs = load_third_party_stubs()
         self.include_groups = args.include_group
 
     def compute_entries(self, data: Mapping[str, object]) -> list[StubEntry]:
@@ -259,7 +256,7 @@ class Processor(FileProcessor):
                     entries.append(entry)
                 continue
 
-            third_party_stub = THIRD_PARTY_STUBS.get(norm_name)
+            third_party_stub = self.third_party_stubs.get(norm_name)
             if third_party_stub is not None:
                 entries.append(
                     existing_entries.get(

@@ -1,0 +1,14 @@
+# https://github.com/python/mypy/blob/31f8f27504312ae425cb0e486b2cebf6e2727e48/mypy/stubinfo.py
+[mypy]
+lxml = "lxml-stubs"
+pandas = "pandas-stubs"
+scipy = "scipy-stubs"
+
+# https://github.com/typeddjango/awesome-python-typing/blob/6e635e23ba30b497a8c1be5abf8d2491fc44c082/README.md#stub-packages
+[awesome-python-typing]
+aiobotocore = "types-aiobotocore"
+boto3 = "boto3-stubs"
+celery = "celery-types"
+django = "django-stubs"
+djangorestframework = "djangorestframework-stubs"
+pyqt5 = "PyQt5-stubs"

@@ -58,15 +58,18 @@ def test_resolve_requirements_exact_stub_matching() -> None:
         canonicalize_name("flask-migrate"): set(),
         canonicalize_name("pika"): set(),
         canonicalize_name("django"): set(),
+        canonicalize_name("celery"): set(),
     }
     merged_tc = {
         canonicalize_name("types-flask-migrate"): set(),
         canonicalize_name("types-pika-ts"): set(),
         canonicalize_name("django-stubs"): set(),
+        canonicalize_name("celery-types"): set(),
     }
     assert pcad.resolve_requirements(merged_reqs, merged_tc) == {
         canonicalize_name("flask"): set(),
         canonicalize_name("types-flask-migrate"): set(),
         canonicalize_name("types-pika-ts"): set(),
         canonicalize_name("django-stubs"): set(),
+        canonicalize_name("celery-types"): set(),
     }
