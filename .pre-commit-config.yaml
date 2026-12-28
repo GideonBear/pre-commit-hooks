@@ -138,6 +138,7 @@ repos:
           - termcolor==3.4.0
           - more-itertools==11.2.1
           - packaging==26.4
+          - tomlkit==0.14.0
 
   - repo: https://github.com/tox-dev/pyproject-fmt
     rev: v2.31.3

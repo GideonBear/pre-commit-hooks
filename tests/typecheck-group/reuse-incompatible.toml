@@ -1,0 +1,9 @@
+[project]
+dependencies = [
+    "zxcvbn==4.4.28",  # ==4.5.*
+]
+
+[dependency-groups]
+typecheck = [
+    "types-zxcvbn==4.3.*",
+]
