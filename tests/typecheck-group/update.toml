@@ -1,0 +1,11 @@
+[project]
+dependencies = [
+    "flask-Cors==6.0.2",  # ==6.0.*
+    "requests==2.32.5",  # ~=2.32.4
+]
+
+[dependency-groups]
+typecheck = [
+    "types-flask-cors>=5.0",  # Waiting for stubs to support 6.0.2
+    "types-requests==2.32.*",
+]

@@ -17,6 +17,7 @@ class TC(TCFormatterBase):
 test_cases = [
     *TC.out_double("complex.toml"),
     TC("reuse.toml"),
+    *TC.out_double("update.toml"),
 ]
 
 
