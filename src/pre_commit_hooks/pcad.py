@@ -241,13 +241,13 @@ class Processor(FileProcessor):
             data = yaml.load(f)
 
         repos = data["repos"]
-        mypy: CommentedMap
-        mypy = next(
-            hook
-            for repo_i, repo in enumerate(repos)
-            for hook in repo["hooks"]
-            if hook["id"] == "mypy"
+        mypy: CommentedMap | None = next(
+            (hook for repo in repos for hook in repo["hooks"] if hook["id"] == "mypy"),
+            None,
         )
+        if mypy is None:
+            msg = f"No mypy hook found in {file}"
+            raise ValueError(msg)
 
         additional_dependencies = self.additional_deps or None
         # If the correct data is already present
