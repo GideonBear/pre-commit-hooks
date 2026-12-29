@@ -139,7 +139,7 @@ repos:
           - requests==2.34.2
           - ruamel-yaml==0.19.1
           - termcolor==3.4.0
-          - tomlkit==0.14.0
+          - tomlkit==0.15.3
 
   - repo: https://github.com/tox-dev/pyproject-fmt
     rev: v2.31.3
