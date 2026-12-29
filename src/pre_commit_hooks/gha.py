@@ -147,7 +147,7 @@ def process_version_gha(  # ruff:ignore[too-many-return-statements]
 def get_full_version(
     action: str,
     digest: str,
-    id: str,  # ruff:ignore[builtin-argument-shadowing]
+    id: str,  # ruff:ignore[builtin-parameter-shadowing]
     *,
     logger: Logger,
 ) -> str | None:
@@ -178,7 +178,7 @@ def get_full_version(
     return None
 
 
-def get_digest(action: str, ref: str, *, logger: Logger) -> str | None:  # ruff:ignore[unused-function-argument]
+def get_digest(action: str, ref: str, *, logger: Logger) -> str | None:  # ruff:ignore[unused-function-parameter]
     if not is_connected():
         return None
 

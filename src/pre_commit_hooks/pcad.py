@@ -213,7 +213,7 @@ class Processor(FileProcessor):
             for norm_pak, extras in resolved.items()
         ]
 
-    def process_file_path_internal(self, file: Path, *, logger: Logger) -> None:  # ruff:ignore[unused-method-argument]
+    def process_file_path_internal(self, file: Path, *, logger: Logger) -> None:  # ruff:ignore[unused-method-parameter]
         with file.open("rb") as f:
             data = yaml.load(f)
 
