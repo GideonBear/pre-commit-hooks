@@ -1,9 +1,7 @@
 from __future__ import annotations
 
 import importlib.resources
-import itertools
 import json
-import tomllib
 from collections import defaultdict
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, override
@@ -17,10 +15,11 @@ from tomlkit.items import Array, Table
 from tomlkit.toml_file import TOMLFile
 
 from pre_commit_hooks.common.pyproject import (
+    add_dependency_arguments,
+    get_all_requirements,
     get_deptry_unused_packages,
     get_group_requirements,
-    get_requirements,
-    get_script_requirements,
+    load_lockfile_versions,
 )
 from pre_commit_hooks.common.stubs import load_third_party_stubs
 from pre_commit_hooks.processors import FileProcessor
@@ -68,16 +67,6 @@ def load_typeshed_data(path: Path | None) -> dict[NormalizedName, TypeshedPackag
         canonicalize_name(pkg["package_name"]): pkg
         for pkg in raw_data
         if pkg["package_status"] != "STDLIB"
-    }
-
-
-def load_lockfile_versions(lockfile: Path) -> dict[NormalizedName, Version]:
-    with lockfile.open("rb") as f:
-        lockfile_data = tomllib.load(f)
-    return {
-        canonicalize_name(pkg["name"]): Version(pkg["version"])
-        for pkg in lockfile_data.get("package", [])
-        if "version" in pkg
     }
 
 
@@ -212,34 +201,17 @@ class Processor(FileProcessor):
             type=Path,
         )
         parser.add_argument(
-            "--lockfile",
-            type=Path,
-            default=Path("uv.lock"),
-        )
-        parser.add_argument(
             "--typeshed-data",
             type=Path,
             default=None,
         )
-        parser.add_argument(
-            "--include-group",
-            action="append",
-            default=[],
-        )
-        parser.add_argument(
-            "--scripts",
-            nargs="+",
-            type=Path,
-            default=[],
-        )
+        add_dependency_arguments(parser)
 
     def __init__(self, args: Args) -> None:
         super().__init__(args)
         self.scripts = args.scripts
-        self.lockfile_versions = (
-            load_lockfile_versions(args.lockfile)
-            if args.lockfile.exists() or not args.scripts
-            else {}
+        self.lockfile_versions = load_lockfile_versions(
+            args.lockfile, optional=bool(args.scripts)
         )
         self.typeshed = load_typeshed_data(args.typeshed_data)
         self.third_party_stubs = load_third_party_stubs()
@@ -271,16 +243,14 @@ class Processor(FileProcessor):
 
     def compute_entries(self, data: Mapping[str, object]) -> list[StubEntry]:
         existing_tc, existing_entries = _read_existing_typecheck(data)
-        ignored = get_deptry_unused_packages(data)
-        all_reqs = itertools.chain(
-            get_requirements(data, include_groups=self.include_groups),
-            get_script_requirements(self.scripts),
+        merged_reqs = merge_upper_bounds(
+            get_all_requirements(
+                data,
+                include_groups=self.include_groups,
+                scripts=self.scripts,
+                ignored=get_deptry_unused_packages(data),
+            )
         )
-        merged_reqs = {
-            pak: bounds
-            for pak, bounds in merge_upper_bounds(all_reqs).items()
-            if pak not in ignored
-        }
 
         entries: list[StubEntry] = []
         for norm_name, upper_bounds in merged_reqs.items():

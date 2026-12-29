@@ -1,17 +1,20 @@
 from __future__ import annotations
 
+import itertools
 import re
 import tomllib
 from collections.abc import Mapping, Sequence
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name
+from packaging.version import Version
 
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Iterator
-    from pathlib import Path
+    from argparse import ArgumentParser
+    from collections.abc import Collection, Iterable, Iterator
 
     from packaging.utils import NormalizedName
 
@@ -143,3 +146,54 @@ def get_script_requirements(paths: Iterable[Path]) -> Iterator[Requirement]:
     for script_file in _iter_script_files(paths):
         metadata = _parse_pep723_script(script_file.read_text(encoding="utf-8"))
         yield from map(parse_requirement, _get_str_specs(metadata.get("dependencies")))
+
+
+def get_all_requirements(
+    data: Mapping[str, object],
+    *,
+    include_groups: Iterable[str] = (),
+    scripts: Iterable[Path] = (),
+    ignored: Collection[NormalizedName] = (),
+) -> Iterator[Requirement]:
+    all_reqs = itertools.chain(
+        get_requirements(data, include_groups=include_groups),
+        get_script_requirements(scripts),
+    )
+    for req in all_reqs:
+        if canonicalize_name(req.name) not in ignored:
+            yield req
+
+
+def load_lockfile_versions(
+    lockfile: Path,
+    *,
+    optional: bool = False,
+) -> dict[NormalizedName, Version]:
+    if optional and not lockfile.exists():
+        return {}
+    with lockfile.open("rb") as f:
+        lockfile_data = tomllib.load(f)
+    return {
+        canonicalize_name(pkg["name"]): Version(pkg["version"])
+        for pkg in lockfile_data.get("package", [])
+        if "version" in pkg
+    }
+
+
+def add_dependency_arguments(parser: ArgumentParser) -> None:
+    parser.add_argument(
+        "--lockfile",
+        type=Path,
+        default=Path("uv.lock"),
+    )
+    parser.add_argument(
+        "--include-group",
+        action="append",
+        default=[],
+    )
+    parser.add_argument(
+        "--scripts",
+        nargs="+",
+        type=Path,
+        default=[],
+    )

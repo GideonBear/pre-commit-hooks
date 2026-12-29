@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import itertools
 import tomllib
 from collections import defaultdict
 from collections.abc import Mapping
@@ -10,10 +9,11 @@ from typing import TYPE_CHECKING
 from packaging.utils import canonicalize_name
 
 from pre_commit_hooks.common.pyproject import (
+    add_dependency_arguments,
+    get_all_requirements,
     get_deptry_unused_packages,
     get_group_requirements,
-    get_requirements,
-    get_script_requirements,
+    load_lockfile_versions,
 )
 from pre_commit_hooks.common.stubs import load_third_party_stubs
 from pre_commit_hooks.processors import FileProcessor
@@ -26,6 +26,7 @@ if TYPE_CHECKING:
 
     from packaging.requirements import Requirement
     from packaging.utils import NormalizedName
+    from packaging.version import Version
     from ruamel.yaml import CommentedMap  # type: ignore[attr-defined]
 
     import pre_commit_hooks
@@ -159,13 +160,13 @@ def resolve_requirements(
 def format_dep(
     norm_pak: NormalizedName,
     extras: set[NormalizedName],
-    lockfile_packages: Mapping[NormalizedName, Mapping[str, str]],
+    lockfile_versions: Mapping[NormalizedName, Version],
 ) -> str:
     name = f"{norm_pak}[{",".join(sorted(extras))}]" if extras else str(norm_pak)
-    lockfile_pkg = lockfile_packages.get(norm_pak)
-    if lockfile_pkg is None:
+    version = lockfile_versions.get(norm_pak)
+    if version is None:
         return name
-    return f"{name}=={lockfile_pkg["version"]}"
+    return f"{name}=={version}"
 
 
 class Processor(FileProcessor):
@@ -183,22 +184,7 @@ class Processor(FileProcessor):
             type=Path,
             default=Path("pyproject.toml"),
         )
-        parser.add_argument(
-            "--lockfile",
-            type=Path,
-            default=Path("uv.lock"),
-        )
-        parser.add_argument(
-            "--include-group",
-            action="append",
-            default=[],
-        )
-        parser.add_argument(
-            "--scripts",
-            nargs="+",
-            type=Path,
-            default=[],
-        )
+        add_dependency_arguments(parser)
 
     def __init__(self, args: Args) -> None:
         super().__init__(args)
@@ -206,33 +192,24 @@ class Processor(FileProcessor):
         with args.pyproject.open("rb") as f:
             pyproject_data = tomllib.load(f)
 
-        ignored = get_ignored_packages(pyproject_data)
-        all_reqs = itertools.chain(
-            get_requirements(pyproject_data, include_groups=args.include_group),
-            get_script_requirements(args.scripts),
+        merged_reqs = merge_requirements(
+            get_all_requirements(
+                pyproject_data,
+                include_groups=args.include_group,
+                scripts=args.scripts,
+                ignored=get_ignored_packages(pyproject_data),
+            )
         )
-        merged_reqs = {
-            pak: extras
-            for pak, extras in merge_requirements(all_reqs).items()
-            if pak not in ignored
-        }
         merged_tc = merge_requirements(
             get_group_requirements(pyproject_data, "typecheck")
         )
         resolved = resolve_requirements(merged_reqs, merged_tc)
-
-        if args.lockfile.exists() or not args.scripts:
-            with args.lockfile.open("rb") as f:
-                lockfile_data = tomllib.load(f)
-            lockfile_packages = {
-                canonicalize_name(package["name"]): package
-                for package in lockfile_data.get("package", [])
-            }
-        else:
-            lockfile_packages = {}
+        lockfile_versions = load_lockfile_versions(
+            args.lockfile, optional=bool(args.scripts)
+        )
 
         self.additional_deps = [
-            format_dep(norm_pak, extras, lockfile_packages)
+            format_dep(norm_pak, extras, lockfile_versions)
             for norm_pak, extras in resolved.items()
         ]
 
