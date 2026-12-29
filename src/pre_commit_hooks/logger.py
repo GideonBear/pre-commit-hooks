@@ -78,7 +78,7 @@ class Logger:
         self,
         error: Error | str | None = None,
         *,
-        id: str | None = None,  # ruff:ignore[builtin-argument-shadowing]  # This is nice for caller
+        id: str | None = None,  # ruff:ignore[builtin-parameter-shadowing]  # This is nice for caller
         msg: str | None = None,
     ) -> bool:
         """
