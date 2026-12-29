@@ -46,7 +46,7 @@ repos:
       - id: debug-statements
       - id: name-tests-test
         args: [--pytest-test-first]
-        exclude: ^tests/base\.py$|^tests/[a-z-]*/.*.py$
+        exclude: ^tests/base\.py$|^tests/[a-z-]*/.*\.py$
 
   - repo: https://github.com/GideonBear/pre-commit-hooks
     rev: v5.0.0
@@ -60,7 +60,7 @@ repos:
       - id: pre-commit-additional-dependencies
       # Specific
       - id: bumpsync
-        files: ^README.md$
+        files: ^README\.md$
       # General - post
       - id: pre-commit-config-fmt
 
