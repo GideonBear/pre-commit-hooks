@@ -26,9 +26,6 @@ def parse_requirement(spec: str) -> Requirement:
     if requirement.url:
         msg = "Requirement urls not supported"
         raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
-    if requirement.marker:
-        msg = "Requirement markers not supported"
-        raise Exception(msg)  # ruff:ignore[raise-vanilla-class]
     return requirement
 
 
