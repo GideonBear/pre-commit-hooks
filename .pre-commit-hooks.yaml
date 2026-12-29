@@ -33,14 +33,14 @@
   entry: pre-commit-additional-dependencies
   language: python
   pass_filenames: false
-  files: ^pyproject.toml$|^uv.lock$|^.pre-commit-config.yaml$
+  files: ^pyproject\.toml$|^uv\.lock$|^\.pre-commit-config\.yaml$
 
 - id: pre-commit-ci-skip
   name: pre-commit-ci-skip
   description: "Add `language: system` hooks to `ci: skip:` automatically"
   entry: pre-commit-ci-skip
   language: python
-  files: ^.pre-commit-config.yaml$
+  files: ^\.pre-commit-config\.yaml$
 
 - id: pre-commit-config-sections-shell
   name: pre-commit-config.yaml sections (shell)
@@ -80,7 +80,7 @@
   entry: pre-commit-config-sections gha
   language: python
   pass_filenames: false
-  files: ^.github/workflows/
+  files: ^\.github/workflows/
 
 - id: bumpsync
   name: bumpsync
@@ -101,7 +101,7 @@
   description: Formats your .pre-commit-config.yaml with sensible newlines.
   entry: pre-commit-config-fmt
   language: python
-  files: ^.pre-commit-config.yaml$
+  files: ^\.pre-commit-config\.yaml$
 
 - id: typecheck-group
   name: typecheck-group
