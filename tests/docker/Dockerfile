@@ -29,3 +29,6 @@ FROM python:3.14.2-slim-bookworm@sha256:404ca55875fc24a64f0a09e9ec7d405d725109ae
 FROM releaseargus/argus:latest@sha256:4f3ae64ad26e22f62a237277ef6e82229ff833adba77def32694e7b1db964a7a AS some_layer  # Error: [latest] uses dynamic tag 'latest' instead of pinned version
 FROM --platform=linux/amd64 releaseargus/argus:latest@sha256:4f3ae64ad26e22f62a237277ef6e82229ff833adba77def32694e7b1db964a7a  # Error: [latest] uses dynamic tag 'latest' instead of pinned version
 FROM --platform=linux/amd64 releaseargus/argus:latest@sha256:4f3ae64ad26e22f62a237277ef6e82229ff833adba77def32694e7b1db964a7a AS some_layer  # Error: [latest] uses dynamic tag 'latest' instead of pinned version
+
+FROM localhost:5000/releaseargus/argus:0.26.3@sha256:4f3ae64ad26e22f62a237277ef6e82229ff833adba77def32694e7b1db964a7a
+FROM localhost:5000/releaseargus/argus@sha256:4f3ae64ad26e22f62a237277ef6e82229ff833adba77def32694e7b1db964a7a  # Error: no ':' in leading part

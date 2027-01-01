@@ -34,9 +34,8 @@ class Processor(LineProcessor):
         except ValueError:
             logger.error("no '@'")
             return
-        try:
-            image, version = rest.split(":")
-        except ValueError:
+        image, sep, version = rest.rpartition(":")
+        if not sep or "/" in version:
             logger.error("no ':' in leading part")
             return
 
